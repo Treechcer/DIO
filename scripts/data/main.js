@@ -113,5 +113,5 @@ function generateWiki() {
 }
 
 function generateExamples() {
-    fetch("combined.json").then(response => {return response.json()}).then(data => {drawExamples(data["examples"]["main"], "Main"); for (var i = 0; i < data["examples"]["side"].length; i++){drawExamples(data["examples"]["Side"][i], "side")}})
+    fetch("combined.json").then(response => {return response.json()}).then(data => {drawExamples(data["examples"]["main"], "Main"); for (var i = 0; i < data["examples"]["side"].length; i++){drawExamples(data["examples"]["side"][i], "side")}})
 }
