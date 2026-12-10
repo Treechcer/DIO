@@ -41,7 +41,7 @@ function runDio(inputId, outputId) {
 }
 
 function clearOutput() {
-    document.getElementById("outputText").value = ""
+    document.getElementById("outputText-1").value = ""
 }
 
 function drawWiki(wikiJson) {
