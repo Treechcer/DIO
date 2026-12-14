@@ -58,6 +58,10 @@ Token createToken(char* value, TokenType identifier, Position pos){
 
 //this is used so this doesn't need to be done in runtime, making lexer slower but parser much faster, maybe make something like this for functions in ast?
 int getNamespaceMap(char* namespace){
+    //for (int i = 0; i < g_namespaceNames.count; i++){
+    //    printf("%s\n", g_namespaceNames.items[i]);
+    //}
+    
     for (int i = 0; i < g_namespaceNames.count; i++){
         if (strcmp(namespace, g_namespaceNames.items[i]) == 0){
             //printf("|%i\n", i);

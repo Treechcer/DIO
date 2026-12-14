@@ -1,7 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
-#include <time.h>
 #include <stdio.h> 
 #include <libgen.h>
 #ifdef _WIN32
@@ -14,8 +12,27 @@
 #include "../interpreter/token.h"
 #include "../libraries/helper_functions.h"
 #include "../libraries/errors.h"
+#include "../libraries/data/STD.h"
 
 //I want to make "smart linter", meaning I have to executer lexer and AST, meaning I have to get file input
+
+void checkNamespaces(dynamicToken toks){
+    //check for correct namespaces (1 file, 1 namespace, no file is in STD)
+
+    int STDNAMESPACENUM = getNamespaceMap("STD");
+    
+    //TODO: Limit this once per file, add input switch to fix the files (add new files per namespace named as namespace, etc.) 
+
+    for (int i = 0; i < toks.count; i++){
+        //printf("//");
+        Token tok = toks.items[i];
+        //printf("%i = %i\n", tok.pos.nameSpace, STDNAMESPACENUM);
+        if (tok.pos.nameSpace == STDNAMESPACENUM){
+            raiseWarningMacro(tok.pos, "You should change your namespace");
+        }
+    }
+
+}
 
 void runLinter(char* fileName){
     char *dir_copy = strdup(fileName);
@@ -29,6 +46,12 @@ void runLinter(char* fileName){
         raiseErrorMacro(pos, "File not found.");
     }
 
+    char code[mainFile.size + 3];
+    strcpy(code, mainFile.content);
+    strcat(code, "\n>>");
+
     dynamicToken toks = {0,0,0};
-    toks = lex(mainFile.content, fileName, toks, 0, "");
+    toks = lex(code, fileName, lex(getSTD(), "STDlib.dio", toks, 0, "STD"), 0, "");
+
+    checkNamespaces(toks);
 }
