@@ -104,7 +104,11 @@ int main(int argc, char **argv){
     }
 
     if (linter){
-        runLinter();
+        if (filePath == NULL || strlen(filePath) == 0){
+            raiseErrorMacro(createPosition(0, 0, 1, filePath, ""), "No file provided");
+        }
+
+        runLinter(filePath);
         return 0;
     }
 

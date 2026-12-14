@@ -2,7 +2,7 @@
 #define HELPER_FUNCTIONS__H
 
 #include <stdbool.h>
-#include<string.h>
+#include <string.h>
 
 #include "../interpreter/token.h"
 
