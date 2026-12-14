@@ -16,6 +16,8 @@ import copy
 #if testsPath not in sys.path:
 #    sys.path.append(testsPath)
 
+#kida worked on iOS (after updating iOS), should still be this here?
+
 if platform.system() == "iOS":
     print("---------------------")
     print("iOS is supported and work but compile script\nis finecky, I'd recommend running it\nwithout any parametres and don't\nlook at errors while compiling\nit seems like a husstle to mainain it properly")

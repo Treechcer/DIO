@@ -1,4 +1,4 @@
-#include<string.h>
+#include <string.h>
 #include <stdlib.h>
 #include <time.h>
 #include <stdio.h> 
@@ -9,17 +9,18 @@
     #include <unistd.h>
 #endif
 
-#include"../interpreter/lexer.h"
-#include"../interpreter/ast.h"
-#include"../interpreter/token.h"
-#include"../interpreter/parser.h"
-#include"./input_args.h"
-#include"../libraries/data/STD.h"
-#include"../libraries/helper_functions.h"
-#include"../libraries/errors.h"
-#include"../libraries/data/globals.h"
-#include"./repl.h"
-#include"./app_info.h"
+#include "../interpreter/lexer.h"
+#include "../interpreter/ast.h"
+#include "../interpreter/token.h"
+#include "../interpreter/parser.h"
+#include "./input_args.h"
+#include "../libraries/data/STD.h"
+#include "../libraries/helper_functions.h"
+#include "../libraries/errors.h"
+#include "../libraries/data/globals.h"
+#include "./repl.h"
+#include "./app_info.h"
+#include "../linter/linter.h"
 
 Node* createInput(char* name, variableTypes type){
     Node* input = createNode();
@@ -77,6 +78,7 @@ int main(int argc, char **argv){
     int debugModeIndex = registerArg(BOOLEAN, "debug", 0, "false", ' '); //this switches to true, even though it's named default value??
     int appInfoIndex = registerArg(BOOLEAN, "appInfo", 0, "false", ' ');
     int versionIndex = registerArg(BOOLEAN, "version", 0, "false", ' ');
+    int linterIndex = registerArg(BOOLEAN, "linter", 0, "false", ' ');
 
     //CHECK INPUTS!
     checkInuts(argc, argv);
@@ -84,6 +86,7 @@ int main(int argc, char **argv){
     DEBUG_MODE = strcmp(getvalueByIndex(debugModeIndex), "true") == 0;
     int appInfoShow = strcmp(getvalueByIndex(appInfoIndex), "true") == 0;
     int version = strcmp(getvalueByIndex(versionIndex), "true") == 0;
+    int linter = strcmp(getvalueByIndex(linterIndex), "true") == 0;
 
     srand(time(NULL)); //for pseudo random Num
 
@@ -93,11 +96,16 @@ int main(int argc, char **argv){
 
     if (version){
         printf("%s v%s", getAppInfo().platform, getAppInfo().version);
-        exit(0);
+        return 0;
     }
 
     if (appInfoShow || DEBUG_MODE){
         getAppInfoOut();
+    }
+
+    if (linter){
+        runLinter();
+        return 0;
     }
 
     if (strcmp(filePath, "") == 0 && strcmp(arbitraryCodeExecute, "") == 0){
