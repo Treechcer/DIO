@@ -24,12 +24,23 @@ void checkNamespaces(dynamicToken toks){
     //TODO: Limit this once per file, add input switch to fix the files (add new files per namespace named as namespace, etc.) 
 
     for (int i = 0; i < toks.count; i++){
-        //printf("//");
         Token tok = toks.items[i];
+
+        if (strcmp(tok.pos.file, "STDlib.dio") == 0){
+            continue;
+        }
+
+        //printf("%s\n", tok.pos.file);
         //printf("%i = %i\n", tok.pos.nameSpace, STDNAMESPACENUM);
         if (tok.pos.nameSpace == STDNAMESPACENUM){
             raiseWarningMacro(tok.pos, "You should change your namespace");
         }
+
+        //TODO: Stanadartise the name to just "something" from "something.dio"
+
+        //if (namespaceNameFromIndex(tok.pos.nameSpace)){
+        //    
+        //}
     }
 
 }

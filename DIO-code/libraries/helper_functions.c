@@ -76,6 +76,10 @@ int getNamespaceMap(char* namespace){
     //TODO: test this func and thing adjasoned to it more!
 }
 
+char* namespaceNameFromIndex(int index){
+    return g_namespaceNames.items[index];
+}
+
 Position createPosition(int start, int end, int line, char* file, char* namespace) {
     return (Position) { .start = start, .end = end, .line = line, .file = file, .nameSpace = getNamespaceMap(namespace)};
 }

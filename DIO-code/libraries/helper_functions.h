@@ -27,5 +27,6 @@ int getIndexFromInput(char* name);
 Position* copyPos(Position* input);
 int checkIfValidFileEnd(char* fileName);
 int getNamespaceMap(char* namespace);
+char* namespaceNameFromIndex(int index);
 
 #endif
