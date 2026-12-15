@@ -16,6 +16,26 @@
 
 //I want to make "smart linter", meaning I have to executer lexer and AST, meaning I have to get file input
 
+char* getNameFromFile(char* bName){
+    //char* bName = basename(file);
+    int dotIndex = 0;
+
+    for (int i = 0; i < strlen(bName); i++){
+        if (bName[i] == '.'){
+            dotIndex = i;
+        }
+    }
+
+    char* fileName = malloc(dotIndex * sizeof(char));
+
+    for (int i = 0; i < (dotIndex); i++){
+        fileName[i] = bName[i];
+    }
+    fileName[dotIndex] = '\0';
+
+    return fileName;
+}
+
 void checkNamespaces(dynamicToken toks){
     //check for correct namespaces (1 file, 1 namespace, no file is in STD)
 

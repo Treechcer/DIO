@@ -6,7 +6,7 @@
 
 #include "../interpreter/token.h"
 
-typedef struct fileReadReturn{
+typedef struct {
     int size;
     char* content;
     int exists;
