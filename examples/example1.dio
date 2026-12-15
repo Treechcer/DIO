@@ -1,4 +1,6 @@
 >> STD is namespace of Standard Library functions
 >> Function out takes any input that will be printed to the console
 
+#namespace example1
+
 STD->out("Hello, World!")

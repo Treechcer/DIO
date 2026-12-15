@@ -16,8 +16,8 @@
 
 //I want to make "smart linter", meaning I have to executer lexer and AST, meaning I have to get file input
 
-char* getNameFromFile(char* bName){
-    //char* bName = basename(file);
+char* getNameFromFile(char* file){
+    char* bName = basename(file);
     int dotIndex = 0;
 
     for (int i = 0; i < strlen(bName); i++){
@@ -42,6 +42,7 @@ void checkNamespaces(dynamicToken toks){
     int STDNAMESPACENUM = getNamespaceMap("STD");
     
     //TODO: Limit this once per file, add input switch to fix the files (add new files per namespace named as namespace, etc.) 
+    char* lastFileName = toks.items[0].pos.file;
 
     for (int i = 0; i < toks.count; i++){
         Token tok = toks.items[i];
@@ -50,6 +51,10 @@ void checkNamespaces(dynamicToken toks){
             continue;
         }
 
+        if (!strcmp(tok.pos.file, lastFileName) == 0){
+            lastFileName = getNameFromFile(tok.pos.file);
+        }
+        
         //printf("%s\n", tok.pos.file);
         //printf("%i = %i\n", tok.pos.nameSpace, STDNAMESPACENUM);
         if (tok.pos.nameSpace == STDNAMESPACENUM){
@@ -58,9 +63,9 @@ void checkNamespaces(dynamicToken toks){
 
         //TODO: Stanadartise the name to just "something" from "something.dio"
 
-        //if (namespaceNameFromIndex(tok.pos.nameSpace)){
-        //    
-        //}
+        if (strcmp(namespaceNameFromIndex(tok.pos.nameSpace), lastFileName) != 0 && tok.identifier != END){
+            raiseWarningMacro(tok.pos, "Namespace is not same as filename");
+        }
     }
 
 }
