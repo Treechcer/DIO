@@ -4,6 +4,7 @@
 #include "../libraries/dynamic_array.h"
 
 typedef enum {
+    NOFIND = -1, //used in when finding linter errors
     NOWARN = 0,
 } LintWarnType;
 

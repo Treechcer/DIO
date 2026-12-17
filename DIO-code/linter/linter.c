@@ -13,8 +13,30 @@
 #include "../libraries/helper_functions.h"
 #include "../libraries/errors.h"
 #include "../libraries/data/STD.h"
+#include "linter.h"
+
+dynamicFileWarning g_warnings = {0,0,0};
 
 //I want to make "smart linter", meaning I have to executer lexer and AST, meaning I have to get file input
+
+int getFileErrorIndex(char* filename, LintWarnType warnType){
+    for (int i = 0; i < g_warnings.count; i++){
+        if (strcmp(g_warnings.items[i].pos.file, filename) == 0 && (g_warnings.items[i].type == warnType || warnType == NOFIND)){
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+/*
+void addNewLintError(char* filename, LintWarnType warnType){
+    int index = getFileErrorIndex(filename, warnType);
+    if (index != -1){
+        g_warnings.items[index].
+    }
+}
+*/
 
 char* getNameFromFile(char* file){
     char* bName = basename(file);
