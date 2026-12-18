@@ -139,6 +139,7 @@ void fixFiles(){
     for (int i = 0; i < g_warnings.count; i++){
         for (int j = 0; j < g_warnings.items[i].errors.count; j++){
             switch (g_warnings.items[i].errors.items[j].warnType) {
+                case STDNAMESPACE:
                 case INCORRECTNAMESPACE:
                     fileReadReturn before = readFile(g_warnings.items[i].file);
 
