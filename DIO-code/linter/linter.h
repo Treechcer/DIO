@@ -3,25 +3,26 @@
 
 #include "../libraries/dynamic_array.h"
 
-typedef enum {
-    NOFIND = -1, //used in when finding linter errors
-    NOWARN = 0,
-} LintWarnType;
+typedef enum { //array index
+    STDNAMESPACE = 0,
+    INCORRECTNAMESPACE,
+} warningNames;
 
 typedef struct {
-    Position pos;
-    LintWarnType type;
     char* text;
-} warning;
+    int isSet;
+    Position pos;
+    warningNames warnType;
+} lintError;
 
-STRUCT_DYNAMIC_ARR_MACRO(warning, dynamicWarning)
+STRUCT_DYNAMIC_ARR_MACRO(lintError, dynamicLintError)
 
 typedef struct {
-    char* file;
-    dynamicWarning dynamicWarning;
+    char* file; // "ID"
+    dynamicLintError errors;
 } fileWarnings;
 
-STRUCT_DYNAMIC_ARR_MACRO(warning, dynamicFileWarning)
+STRUCT_DYNAMIC_ARR_MACRO(fileWarnings, dynamicFile)
 
 void runLinter(char* fileName);
 

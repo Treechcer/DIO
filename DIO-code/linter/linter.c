@@ -15,28 +15,58 @@
 #include "../libraries/data/STD.h"
 #include "linter.h"
 
-dynamicFileWarning g_warnings = {0,0,0};
+dynamicFile g_warnings = {0,0,0};
 
 //I want to make "smart linter", meaning I have to executer lexer and AST, meaning I have to get file input
 
-int getFileErrorIndex(char* filename, LintWarnType warnType){
+void newWarninig(char* fName, warningNames warningType, char* text, Position pos, int setAgain){
+    int index = -1;
     for (int i = 0; i < g_warnings.count; i++){
-        if (strcmp(g_warnings.items[i].pos.file, filename) == 0 && (g_warnings.items[i].type == warnType || warnType == NOFIND)){
-            return i;
+        if (strcmp(g_warnings.items[i].file, fName) == 0){
+            index = i;
+            break;
         }
     }
 
-    return -1;
-}
+    if (index == -1){
+        fileWarnings fWarn;
+        fWarn.file = fName;
+        fWarn.errors = (dynamicLintError){0, 0, 0};
 
-/*
-void addNewLintError(char* filename, LintWarnType warnType){
-    int index = getFileErrorIndex(filename, warnType);
-    if (index != -1){
-        g_warnings.items[index].
+        lintError LE;
+        LE.text = text;
+        LE.pos = pos;
+        LE.isSet = true;
+        LE.warnType = warningType;
+
+        DYN_PUSH(LE, fWarn.errors)
+        DYN_PUSH(fWarn, g_warnings)
+    }
+    else{
+        int indexAcessor = -1;
+
+        for (int j = 0; j < g_warnings.items[index].errors.count; j++){
+            if (g_warnings.items[index].errors.items[j].warnType == warningType){
+                indexAcessor = j;
+                break;
+            }
+        }
+
+        if (setAgain == 1 && indexAcessor != -1){
+            g_warnings.items[index].errors.items[indexAcessor].text = text;
+            g_warnings.items[index].errors.items[indexAcessor].pos = pos;
+        }
+        else if (indexAcessor == -1){
+            lintError LE;
+
+            LE.text = text;
+            LE.pos = pos;
+            LE.isSet = true;
+
+            DYN_PUSH(LE, g_warnings.items[index].errors)
+        }
     }
 }
-*/
 
 char* getNameFromFile(char* file){
     char* bName = basename(file);
@@ -62,6 +92,7 @@ void checkNamespaces(dynamicToken toks){
     //check for correct namespaces (1 file, 1 namespace, no file is in STD)
 
     int STDNAMESPACENUM = getNamespaceMap("STD");
+    //printf("1%s 2%s\n", namespaceNameFromIndex(0), namespaceNameFromIndex(1));
     
     //TODO: Limit this once per file, add input switch to fix the files (add new files per namespace named as namespace, etc.) 
     char* lastFileName = toks.items[0].pos.file;
@@ -80,16 +111,28 @@ void checkNamespaces(dynamicToken toks){
         //printf("%s\n", tok.pos.file);
         //printf("%i = %i\n", tok.pos.nameSpace, STDNAMESPACENUM);
         if (tok.pos.nameSpace == STDNAMESPACENUM){
-            raiseWarningMacro(tok.pos, "You should change your namespace");
+            newWarninig(tok.pos.file, STDNAMESPACE, "FILE USES THE STD NAMESPACE", tok.pos, 0);
+            //raiseWarningMacro(tok.pos, "You should change your namespace");
         }
 
         //TODO: Stanadartise the name to just "something" from "something.dio"
 
         if (strcmp(namespaceNameFromIndex(tok.pos.nameSpace), lastFileName) != 0 && tok.identifier != END){
-            raiseWarningMacro(tok.pos, "Namespace is not same as filename");
+            newWarninig(tok.pos.file, INCORRECTNAMESPACE, "FILE DOES NOT USE NAMESPACE SAME AS FILENAME", tok.pos, 0);
+            //raiseWarningMacro(tok.pos, "Namespace is not same as filename");
         }
     }
 
+}
+
+void writeLinterOut(){
+    for (int i = 0; i < g_warnings.count; i++){
+        for (int j = 0; j < g_warnings.items[i].errors.count; j++){
+            if (g_warnings.items[i].errors.items[j].isSet){
+                raiseWarningMacro(g_warnings.items[i].errors.items[j].pos, g_warnings.items[i].errors.items[j].text);
+            }
+        }
+    }
 }
 
 void runLinter(char* fileName){
@@ -112,4 +155,7 @@ void runLinter(char* fileName){
     toks = lex(code, fileName, lex(getSTD(), "STDlib.dio", toks, 0, "STD"), 0, "");
 
     checkNamespaces(toks);
+
+
+    writeLinterOut();
 }
