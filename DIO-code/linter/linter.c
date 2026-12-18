@@ -92,7 +92,8 @@ void checkNamespaces(dynamicToken toks){
     //check for correct namespaces (1 file, 1 namespace, no file is in STD)
 
     int STDNAMESPACENUM = getNamespaceMap("STD");
-    //printf("1%s 2%s\n", namespaceNameFromIndex(0), namespaceNameFromIndex(1));
+    int NONAMESPACE = getNamespaceMap("");
+    //printf("/%s /%s /%s\n", namespaceNameFromIndex(0), namespaceNameFromIndex(1), namespaceNameFromIndex(2));
     
     //TODO: Limit this once per file, add input switch to fix the files (add new files per namespace named as namespace, etc.) 
     char* lastFileName = toks.items[0].pos.file;
@@ -107,15 +108,15 @@ void checkNamespaces(dynamicToken toks){
         if (!strcmp(tok.pos.file, lastFileName) == 0){
             lastFileName = getNameFromFile(tok.pos.file);
         }
-        
+    
+        //TODO: Stanadartise the name to just "something" from "something.dio"
+
         //printf("%s\n", tok.pos.file);
         //printf("%i = %i\n", tok.pos.nameSpace, STDNAMESPACENUM);
-        if (tok.pos.nameSpace == STDNAMESPACENUM){
+        if (tok.pos.nameSpace == STDNAMESPACENUM || tok.pos.nameSpace == NONAMESPACE){
             newWarninig(tok.pos.file, STDNAMESPACE, "FILE USES THE STD NAMESPACE", tok.pos, 0);
             //raiseWarningMacro(tok.pos, "You should change your namespace");
         }
-
-        //TODO: Stanadartise the name to just "something" from "something.dio"
 
         if (strcmp(namespaceNameFromIndex(tok.pos.nameSpace), lastFileName) != 0 && tok.identifier != END){
             newWarninig(tok.pos.file, INCORRECTNAMESPACE, "FILE DOES NOT USE NAMESPACE SAME AS FILENAME", tok.pos, 0);
