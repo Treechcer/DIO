@@ -135,6 +135,28 @@ void writeLinterOut(){
     }
 }
 
+void fixFiles(){
+    for (int i = 0; i < g_warnings.count; i++){
+        for (int j = 0; j < g_warnings.items[i].errors.count; j++){
+            switch (g_warnings.items[i].errors.items[j].warnType) {
+                case INCORRECTNAMESPACE:
+                    fileReadReturn before = readFile(g_warnings.items[i].file);
+
+                    FILE *fptr;
+                    fptr = fopen(g_warnings.items[i].file, "w");
+                    fprintf(fptr, "#namespace ");
+                    fprintf(fptr, getNameFromFile(g_warnings.items[i].file));
+                    fprintf(fptr, &(char){'\n'});
+                    fprintf(fptr, before.content);
+
+                    
+                    fclose(fptr); 
+                    break;
+            }
+        }
+    }
+}
+
 void runLinter(char* fileName){
     char *dir_copy = strdup(fileName);
     chdir(dirname(dir_copy));
@@ -152,10 +174,14 @@ void runLinter(char* fileName){
     strcat(code, "\n>>");
 
     dynamicToken toks = {0,0,0};
-    toks = lex(code, fileName, lex(getSTD(), "STDlib.dio", toks, 0, "STD"), 0, "");
+    toks = lex(code, fileName, lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 0, "", 0);
 
     checkNamespaces(toks);
 
 
     writeLinterOut();
+
+    //this should be done trough input
+
+    fixFiles();
 }

@@ -20,7 +20,7 @@ dynamicMacro g_macros = {0,0,0};
 dynamicFileImport g_fileImports = {0,0,0};
 dynamicSpecialVars g_specialVars = {0,0,0};
 
-dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace);
+dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace, int captureUnknown);
 
 SpecialVars makeSpecialVar(char* name, dynamicToken toks){
     return (SpecialVars){.name = name, .toks = toks};    
@@ -49,7 +49,7 @@ void initSpecialVars(){
     dynamicToken dynToks = {0,0,0};
 
     char* lexThis = stringifyText(VERSION);
-    dynToks = lex(lexThis, "", dynToks, 0, "");
+    dynToks = lex(lexThis, "", dynToks, 0, "", 0);
 
     SpecialVars SpecialVar = makeSpecialVar("VERSION", dynToks);
     DYN_PUSH(SpecialVar, g_specialVars);
@@ -57,7 +57,7 @@ void initSpecialVars(){
     dynToks = (dynamicToken){0,0,0};
 
     lexThis = stringifyText(getAppInfo().platform);
-    dynToks = lex(lexThis, "", dynToks, 0, "");
+    dynToks = lex(lexThis, "", dynToks, 0, "", 0);
 
     SpecialVar = makeSpecialVar("PLATFORM", dynToks);
     DYN_PUSH(SpecialVar, g_specialVars);
@@ -111,7 +111,7 @@ char moveByChar(const char** code, int* line, int* charPos, int d){
     return c;
 }
 
-dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace) {
+dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace, int captureUnknown) {
     if (isLast == 1){
         initSpecialVars();
     }
@@ -467,7 +467,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
             case '\t':
                 break;
             case ' ':
-                if (!skipSapces){
+                if (!skipSapces || captureUnknown == 1){
                     tok = createToken(" ", SPACE, createPosition(charPos_, charPos_, line, fileName, namespace));
                 }
                 break;
@@ -531,7 +531,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                         //todo: test if copy correct
 
                         char* namespaceCopy = strdup(namespace);
-                        toks = lex(fileNext.content, arg.items, toks, 0, namespace);
+                        toks = lex(fileNext.content, arg.items, toks, 0, namespace, captureUnknown);
                         namespace = strdup(namespace);
                         free(namespaceCopy);
                     }
@@ -569,7 +569,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                         
                         //printf("%s", g_macros.items[index].text);
 
-                        toks = lex(g_macros.items[index].text, fileName, toks, 0, namespace);
+                        toks = lex(g_macros.items[index].text, fileName, toks, 0, namespace, captureUnknown);
                     }
                     else if (strcmp(action.items, "WIN") == 0 || strcmp(action.items, "LINUX") == 0 || strcmp(action.items, "APPLE") == 0 || strcmp(action.items, "FREEBSD") == 0 || strcmp(action.items, "ANDROID") == 0 || strcmp(action.items, "WEB") == 0){
                         int canRun = 0;
@@ -595,7 +595,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                             }
 
                             //printf("%s\n", text.items);
-                            toks = lex(text.items, fileName, lex(arg.items, fileName, toks, 0, namespace), 0, namespace);
+                            toks = lex(text.items, fileName, lex(arg.items, fileName, toks, 0, namespace, captureUnknown), 0, namespace, captureUnknown);
                         }
                         else{
                             while (c != '\n' && c != '\0') {
@@ -706,15 +706,20 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
 
                     }
                     else{
-                        //printf("%s\n", code);
-                        //writeToksOut(toks);
+                        if (captureUnknown == 0){
+                            //printf("%s\n", code);
+                            //writeToksOut(toks);
 
-                        //TODO: test
-                        
-                        char msg[] = "Unknown token at char 'C'.";
-                        msg[strlen(msg) - 3] = c;
+                            //TODO: test
+                            
+                            char msg[] = "Unknown token at char 'C'.";
+                            msg[strlen(msg) - 3] = c;
 
-                        raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), msg)
+                            raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), msg)
+                        }
+                        else{
+                            createToken(&c, UNKNOWN, createPosition(charPos_, charPos_, line, fileName, namespace));
+                        }
                     }
                 break;
         }

@@ -141,12 +141,12 @@ int main(int argc, char **argv){
 
         initLowLevelFuncs();
         dynamicToken toks = {0,0,0};
-        entryPointParser(buildAst(lex(code, realName, lex(getSTD(), "STDlib.dio", toks, 0, "STD"), 1, "")));
+        entryPointParser(buildAst(lex(code, realName, lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 1, "", 0)));
     }
     else if (strcmp(arbitraryCodeExecute, "") != 0){
         initLowLevelFuncs();
         dynamicToken toks = {0,0,0};
-        entryPointParser(buildAst(lex(arbitraryCodeExecute, "CLI.dio", lex(getSTD(), "STDlib.dio", toks, 0, "STD"), 1, "")));
+        entryPointParser(buildAst(lex(arbitraryCodeExecute, "CLI.dio", lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 1, "", 0)));
     }
     
     return 0;

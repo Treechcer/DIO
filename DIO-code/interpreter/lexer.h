@@ -3,7 +3,7 @@
 
 #include "../libraries/dynamic_array.h"
 
-dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace);
+dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast, char* namespace, int captureUnknown);
 //void freeToks(dynamicToken toks);
 
 #endif

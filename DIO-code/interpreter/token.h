@@ -50,6 +50,7 @@ typedef enum {
     OROPERATOR,
     ANDOPERATOR,
     ATSIGN,
+    UNKNOWN,
 } TokenType;
 
 typedef struct {
