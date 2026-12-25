@@ -4,3 +4,4 @@ __pycache__
 releases/
 temp.dio
 scripts/data/wiki.json
+val_out.log
