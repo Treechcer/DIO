@@ -4,4 +4,4 @@ __pycache__
 releases/
 temp.dio
 scripts/data/wiki.json
-valgrind/*
+valgrind

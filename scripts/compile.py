@@ -53,7 +53,7 @@ def runValgrindTests(command):
     subprocess.run(f"valgrind --leak-check=full --track-origins=yes --show-leak-kinds=all --log-file=./valgrind/val_out.log {command}", shell=True)
 
 def runTimeTest():
-    tests.timeTest()
+    tests.timeTest(arguments["timeTestFile"])
     print("----")
 
 def testCrashed():
@@ -61,7 +61,7 @@ def testCrashed():
     print("----")
 
 def runTests():
-    tests.runTests()
+    tests.runTests(arguments["testFile"])
     print("----")
 
 def getPlatfromName():
@@ -295,6 +295,16 @@ arguments = {
         "data" : False,
         "collect" : "switch",
         "inherit" : "release"
+    },
+    "testFile" : {
+        "data" : None,
+        "collect" : "inputData",
+        "inherit" : "None"
+    },
+    "timeTestFile" : {
+        "data" : None,
+        "collect" : "inputData",
+        "inherit" : "None"
     }
 }
 
@@ -321,7 +331,7 @@ for arg in unchangedArgs:
         if unchangedArgs[arg]["inherit"] != "None" and arguments[arg] == unchangedArgs[arg]["data"]:
             arguments[arg] = arguments[unchangedArgs[arg]["inherit"]]
 
-#print(arguments["webRelease"])
+#print(arguments["testFile"])
 
 makeSTDlib()
 

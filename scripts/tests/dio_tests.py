@@ -6,10 +6,13 @@ import os
 import sys
 import time
 
-def runTests():
+def runTests(testFile = None):
+    if testFile == None:
+        testFile = testFile = os.path.join("scripts", "tests", "tests.json")
+
     dio = dioLib.dioTalker("./dio.exe" if platform.system() == "Windows" else "./dio")
 
-    with open(os.path.join("scripts", "tests", "tests.json"), "r") as f:
+    with open(testFile, "r") as f:
         tests = json.loads(f.read())
 
     passed = 0
@@ -117,12 +120,15 @@ def runTests():
 
     dio.disconnect()
 
-def timeTest():
+def timeTest(testFile = None):
+    if testFile == None:
+        testFile = os.path.join("scripts", "tests", "timeTest.json")
+
     dio = dioLib.dioTalker("./dio.exe" if platform.system() == "Windows" else "./dio")
 
     times = []
 
-    with open(os.path.join("scripts", "tests", "timeTest.json"), "r") as f:
+    with open(testFile, "r") as f:
         timeTest = json.loads(f.read())
 
     for fileName_ in os.listdir("./examples"):
