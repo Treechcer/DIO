@@ -56,6 +56,7 @@ void initSpecialVars(){
 
     dynToks = (dynamicToken){0,0,0};
 
+    free(lexThis);
     lexThis = stringifyText(getAppInfo().platform);
     dynToks = lex(lexThis, "", dynToks, 0, "", 0);
 

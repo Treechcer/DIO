@@ -48,7 +48,9 @@ def getFiles(file = ""):
     return string[:-1]
 
 def runValgrindTests(command):
-    subprocess.run(f"valgrind --leak-check=full --track-origins=yes --show-leak-kinds=all --log-file=val_out.log {command}", shell=True)
+    if not os.path.exists("valgrind"):
+        os.mkdir("valgrind")
+    subprocess.run(f"valgrind --leak-check=full --track-origins=yes --show-leak-kinds=all --log-file=./valgrind/val_out.log {command}", shell=True)
 
 def runTimeTest():
     tests.timeTest()

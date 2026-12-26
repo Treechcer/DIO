@@ -153,19 +153,20 @@ int checkIfValidFileEnd(char* fileName){
             break;
         }
         size += 1;
-        fName = realloc(fName, size + 1);
+        fName = realloc(fName, (size + 1) * sizeof(char));
         fName[size-1] = fileName[i];
     }
 
     fName[size] = '\0';
 
-    char* rev = malloc(sizeof(char) * (size + 1));
+    char* rev = malloc(sizeof(char) * strlen(fName));
     int c = 0;
 
     for (int i = size-1; i >= 0; i--){
         rev[c++] = fName[i];
     }
     rev[size] = '\0';
+    free(fName);
     fName = rev;
 
     char* names[] = arrayOfFileExtensions();
@@ -179,6 +180,8 @@ int checkIfValidFileEnd(char* fileName){
             break;
         }
     }
+
+    free(rev);
 
     return canContinue;
 

@@ -125,6 +125,7 @@ int main(int argc, char **argv){
         ENTRY_POINT_FILE = getvalueByIndex(fileArgIndex);
         char *dir_copy = strdup(ENTRY_POINT_FILE);
         chdir(dirname(dir_copy));
+        free(dir_copy);
 
         char *base_copy = strdup(ENTRY_POINT_FILE);
         char *realName = basename(base_copy);
