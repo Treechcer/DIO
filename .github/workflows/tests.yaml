@@ -48,7 +48,7 @@ jobs:
 
   run_tests_macos_intel:
     name: tests-macos-intel
-    runs-on: macos-26-intel
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: "python3 scripts/compile.py --tests"
