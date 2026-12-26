@@ -150,7 +150,7 @@ def buildWASMRelease():
 
     os.chdir("DIO-code")
     try:
-        print(f"emcc {getFiles()} -o {os.path.join("..", "releases", "webapp", "dio.html")} -s EXIT_RUNTIME=1")
+        #print(f"emcc {getFiles()} -o {os.path.join("..", "releases", "webapp", "dio.html")} -s EXIT_RUNTIME=1")
         subprocess.run(f"emcc {getFiles()} -o {os.path.join("..", "releases", "webapp", "dio.html")} -s EXIT_RUNTIME=1", shell=True)
     except:
         print("emcc might not be installed, try to install it?")
