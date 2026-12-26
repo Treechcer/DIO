@@ -1,7 +1,7 @@
 name: tests
 on:
   push:
-    Treechcer/GH-Actions-Setup
+    branche: [ "Treechcer/GH-Actions-Setup" ]
 
 jobs:
   run_tests:
