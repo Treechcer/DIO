@@ -307,6 +307,11 @@ arguments = {
         "data" : None,
         "collect" : "inputData",
         "inherit" : "None"
+    },
+    "cSTD" : {
+        "data" : "c23",
+        "collect" : "inputData",
+        "inherit" : "None"
     }
 }
 
@@ -361,11 +366,12 @@ try:
     elif platform.system() == "OpenBSD":
         command = f"egcc -std=c23 -g {getFiles()} -o ..{slash}{filename} {macros}"
     else:
-        command = f"gcc -std=c23 -g {getFiles()} -o ..{slash}{filename} {macros}"
+        command = f"gcc -std={arguments["cSTD"]} -g {getFiles()} -o ..{slash}{filename} {macros}"
     
     #maybe this p could be used?
     #subprocess.run("gcc -pg " + getFiles() + f" -o ..{slash}{filename} {macros}", shell=True, check=True)
     #print(command)
+    #print(arguments["cSTD"])
     subprocess.run(command, shell=True, check=True)
     os.chdir("..")
 
