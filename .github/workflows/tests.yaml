@@ -1,7 +1,5 @@
 name: tests
-on:
-  push:
-    branches: [ "Treechcer/GH-Actions-Setup" ]
+on: push
 
 jobs:
   run_tests_ubuntu:
