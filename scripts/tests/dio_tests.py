@@ -120,6 +120,11 @@ def runTests(testFile = None):
 
     dio.disconnect()
 
+    if warning > 0 or failed > 0:
+        return 1
+
+    return 0
+
 def timeTest(testFile = None):
     if testFile == None:
         testFile = os.path.join("scripts", "tests", "timeTest.json")

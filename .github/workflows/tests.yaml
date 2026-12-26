@@ -1,0 +1,10 @@
+name: tests
+on:
+  push:
+    Treechcer/GH-Actions-Setup
+
+jobs:
+  run_tests:
+    runs-on: self-hosted
+    steps:
+      - run: "python3 scripts/compile.py --tests"

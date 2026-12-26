@@ -10,6 +10,7 @@ import parsers.parseExamples as pe
 import parsers.combineJsons as co
 import copy
 
+exitCode = 0
 
 #testsPath = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "tests"))
 #
@@ -61,7 +62,8 @@ def testCrashed():
     print("----")
 
 def runTests():
-    tests.runTests(arguments["testFile"])
+    global exitCode
+    exitCode = tests.runTests(arguments["testFile"])
     print("----")
 
 def getPlatfromName():
@@ -411,3 +413,5 @@ if arguments["valgrind"]:
 
 if arguments["crashTest"]:
     testCrashed()
+
+exit(exitCode)
