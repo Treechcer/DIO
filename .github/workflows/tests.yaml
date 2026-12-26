@@ -5,8 +5,50 @@ on:
 
 jobs:
   run_tests_ubuntu:
-    name: run_tests
+    name: tests-ubuntu
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_ubuntu_arm:
+    name: tests-ubuntu-arm
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_ubuntu_slim:
+    name: tests-ubuntu-slim
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_windows:
+    name: tests-windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_windows_arm:
+    name: tests-windows-arm
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_macos:
+    name: tests-macos
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "python3 scripts/compile.py --tests"
+
+  run_tests_macos_intel:
+    name: tests-macos-intel
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - run: "python3 scripts/compile.py --tests"
