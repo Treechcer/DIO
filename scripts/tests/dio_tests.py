@@ -92,7 +92,7 @@ def runTests():
                     failedOuts.append(curRetCheck.stdout)
             
             if passedCur == 0 or len(test["expectedOutput"]) != len(outputs):
-                print(f"{bc.bcolors.FAIL} {test["testIdentifier"]} : Failed {bc.bcolors.ENDC}")
+                print(f"{bc.bcolors.FAIL}{test["testIdentifier"]} : Failed {bc.bcolors.ENDC}")
                 print(f"({curRetCheck.errorcode})", test["expectedOutput"], "|", failedOuts)
                 failed += 1
                 break

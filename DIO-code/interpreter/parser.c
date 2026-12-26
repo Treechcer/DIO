@@ -873,7 +873,7 @@ dynamicVar evalVariable(Node* node){
         int insLen = strlen(insVal);
         int insertPos = arrayAcess;
         int wholeLen = len + insLen;
-        char str[wholeLen + 1 - 1]; // +1 because '\0' - 1 because deleting the index!
+        char* str = malloc(wholeLen + 1 - 1); // +1 because '\0' - 1 because deleting the index!
         int destIndex = 0;
 
         if (insertPos > len) {
