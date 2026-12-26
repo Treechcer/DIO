@@ -2,14 +2,14 @@ import subprocess
 import os
 import time
 import platform
-
+usePSUTIL = True
 # seems to work
 if platform.system() != "Android" and platform.system() != "iOS":
     try:
         import psutil
     except:
-        print("psutil not install or isn't being able to be imported for some reason, this is essential, ending.")
-        exit(1)
+        usePSUTIL = False
+        print("psutil not install")
 
 class objectTransfer:
     def __init__(self, errorcode, stdout):
@@ -51,7 +51,7 @@ class dioTalker:
             except:
                 pass
     
-    if platform.system() != "Android" and platform.system() != "iOS":
+    if platform.system() != "Android" and platform.system() != "iOS" and usePSUTIL == True:
         def disconnect(self):
             self.removeAllFiles()
 
