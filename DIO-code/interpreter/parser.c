@@ -465,6 +465,9 @@ binOpResult* evalBinOp(Node* node){
 
                     res->varType = FLOATVAR;
                     res->value.floatVar = vLeft + vRight;
+
+                    free(left);
+                    free(right);
                     
                     return res;
                 }
@@ -481,6 +484,9 @@ binOpResult* evalBinOp(Node* node){
                     res->value.stringVal = buffer;
 
                     //printf("%s", buffer);
+
+                    free(left);
+                    free(right);
 
                     return res;
                 }
@@ -504,6 +510,9 @@ binOpResult* evalBinOp(Node* node){
                     res->varType = FLOATVAR;
                     res->value.floatVar = vLeft - vRight;
 
+                    free(left);
+                    free(right);
+
                     return res;
                 }
 
@@ -525,6 +534,9 @@ binOpResult* evalBinOp(Node* node){
                     
                     res->varType = FLOATVAR;
                     res->value.floatVar = vLeft * vRight;
+
+                    free(left);
+                    free(right);
 
                     return res;
                 }
@@ -549,6 +561,9 @@ binOpResult* evalBinOp(Node* node){
 
                     res->varType = FLOATVAR;
                     res->value.floatVar = vLeft / vRight;
+                    
+                    free(left);
+                    free(right);
 
                     return res;
                 }
@@ -580,6 +595,9 @@ binOpResult* evalBinOp(Node* node){
                     }
 
                     res->value.floatVar = num;
+                    
+                    free(left);
+                    free(right);
 
                     return res;
                 }
@@ -600,6 +618,9 @@ binOpResult* evalBinOp(Node* node){
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft < vRight);
                 
+                free(left);
+                free(right);
+                
                 return res;
             }
             case LESSOREQAUL:{
@@ -615,6 +636,9 @@ binOpResult* evalBinOp(Node* node){
 
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft <= vRight);
+                
+                free(left);
+                free(right);
                 
                 return res;
             }
@@ -632,6 +656,9 @@ binOpResult* evalBinOp(Node* node){
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft > vRight);
                 
+                free(left);
+                free(right);
+                
                 return res;
             }
             case MOREOREQUAL:{
@@ -648,6 +675,9 @@ binOpResult* evalBinOp(Node* node){
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft >= vRight);
                 
+                free(left);
+                free(right);
+                
                 return res;
             }
             case LEFTRIGHTEQUAL:{
@@ -663,7 +693,10 @@ binOpResult* evalBinOp(Node* node){
 
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft == vRight);
-
+                
+                free(left);
+                free(right);
+                
                 return res;
             }
             case OROPERATOR:{
@@ -679,7 +712,10 @@ binOpResult* evalBinOp(Node* node){
 
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft || vRight);
-
+                
+                free(left);
+                free(right);
+                
                 return res;
             }
             case ANDOPERATOR:{
@@ -695,7 +731,10 @@ binOpResult* evalBinOp(Node* node){
 
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft == vRight);
-
+                
+                free(left);
+                free(right);
+                
                 return res;
             }
             case NOTEQUAL:{
@@ -711,7 +750,10 @@ binOpResult* evalBinOp(Node* node){
 
                 res->varType = FLOATVAR;
                 res->value.floatVar = (vLeft != vRight);
-
+                
+                free(left);
+                free(right);
+                
                 return res;
             }
             default:
@@ -817,6 +859,7 @@ dynamicVar evalVariable(Node* node){
         else{
             tempVar = (varStruct){.index = g_vars.count, .type = "int", .name = name, .data.intVal = value->value.intVal, .intialised = 1, .typedVar = FLOATVAR };
         }
+        free(value);
     }
     else if (varType == STRINGVAR && arrayAcess == -1){
         //printf("||%s\n", node->data.variableNode->value->data.stringNode->value);
@@ -954,6 +997,7 @@ int parseGotoNameNode(Node* node, dynamicGoto* dg, Node* ast){
     else{
         raiseRuntimeErrorMacro(*node->pos, "Incorrect var type in goto.");
     }
+    free(res);
 
     if (!cond){
         return -1;
@@ -998,6 +1042,7 @@ void parseCondition_(Node* node){
     else if (node->data.condition->alternative != NULL){
         parseCondition_(node->data.condition->alternative);
     }
+    free(res);
 }
 
 void parseFunction(Node* node){
@@ -1017,17 +1062,25 @@ void parseFunction(Node* node){
 
 void parseLoopNode(Node *node){
     if (node->data.loopNode->loopType == WHILE){
-        while (evalBinOp(node->data.loopNode->binOpNode)->value.floatVar){
+        binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
+        while (res->value.floatVar){
             parse(node->data.loopNode->codeBlock);
+            res = evalBinOp(node->data.loopNode->binOpNode);
         }
+        free(res);
     }
     else if (node->data.loopNode->loopType == FOR){
         parseGeneric(node->data.loopNode->init);
         //TODO: can this be int?
-        while (evalBinOp(node->data.loopNode->binOpNode)->value.floatVar){
+
+        binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
+        while (res->value.floatVar){
            parse(node->data.loopNode->codeBlock);
            parseGeneric(node->data.loopNode->endStatement);
+           res = evalBinOp(node->data.loopNode->binOpNode);
         }
+
+        free(res);
     }
 }
 
@@ -1071,6 +1124,7 @@ void parseFunctionCall_(Node* node){
                     printf("TEMP ERR");
                     exit(1);
                 }
+                free(res);
             }
             else if (g_funcs.items[index].inputs.items[i]->data.variableNode->type == STRINGVAR){
                 char* value = getVariableStringValue(getVarIndexByName(node->data.functionCall->inputs.items[i]->data.variableNode->name));
@@ -1171,6 +1225,8 @@ void parseFunctionCall_(Node* node){
                 char* value = res->value.stringVal;
                 tempVar = (varStruct){.index = g_vars.count, .type = "string", .name = g_funcs.items[index].inputs.items[i]->data.variableNode->name, .data.arrayVar.value.stringValue = value, .data.arrayVar.length = strlen(value), .intialised = 1, .typedVar = STRINGVAR };
             }
+
+            free(res);
         }
         else if (node->data.functionCall->inputs.items[i]->type == STRINGNODE){
             char* value = node->data.functionCall->inputs.items[i]->data.stringNode->value;
@@ -1348,6 +1404,7 @@ void parseStructAccess(Node* node){
                     double value = (res->varType == INTVAR) ? res->value.intVal : (res->varType == FLOATVAR) ? res->value.floatVar : 0;
 
                     if (checkCompatibleVarType(res->varType, ref->data.structValues.items[i]->data.variableNode->type, CONVERT)){
+                        free(res);
                         ref->data.structValues.items[i]->data.variableNode->value->data.numberNode->value = value;
                         return;
                     }
@@ -1388,7 +1445,7 @@ void parseGeneric(Node* node){
         case BINOPNODE:
             /*printf("BINOPNODE\n");*/
             //printf("%f\n", evalBinOp(node));
-            evalBinOp(node);
+            free(evalBinOp(node)); //this is correct no?
             break;
         case VARIABLENODE:
             /*printf("VARIABLENODE\n");*/
