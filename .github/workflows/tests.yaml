@@ -5,6 +5,8 @@ on:
 
 jobs:
   run_tests:
+    name: run_tests
     runs-on: self-hosted
     steps:
+      - uses: actions/checkout@v4
       - run: "python3 scripts/compile.py --tests"
