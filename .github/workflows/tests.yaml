@@ -1,12 +1,12 @@
 name: tests
 on:
   push:
-    branche: [ "Treechcer/GH-Actions-Setup" ]
+    branches: [ "Treechcer/GH-Actions-Setup" ]
 
 jobs:
-  run_tests:
+  run_tests_ubuntu:
     name: run_tests
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: "python3 scripts/compile.py --tests"
