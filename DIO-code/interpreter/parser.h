@@ -100,6 +100,14 @@ typedef struct {
     } arbitraryData;
 } binOpResult;
 
+typedef struct {
+    variableTypes variableType;
+    union {
+        char* strVal;
+        double doubleVal;
+    } result;
+} enumResult;
+
 typedef struct funcStack {
     char* name;
 } funcStack;

@@ -58,12 +58,20 @@ int getStructGIndex(char* name, int namespace, Position* pos){
     raiseRuntimeErrorMacro(*pos, "Could not find specified enum or it's value in the namespace"); 
 }
 
-double getEnumValue(int namespace, char* name, char* valueCall, Position* pos){
+enumResult getEnumValue(int namespace, char* name, char* valueCall, Position* pos){
+    enumResult ret;
     for (int i = 0; i < g_enums.count; i++){
         if (g_enums.items[i].namespace == namespace && strcmp(g_enums.items[i].name, name) == 0){
             for (int j = 0; j < g_enums.items[i].enumValues.count; j++){
                 if (strcmp(valueCall, g_enums.items[i].enumValues.items[j]->data.enumValuesNode->name) == 0){
-                    return g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value;
+                    ret.variableType = FLOATVAR;
+                    ret.result.doubleVal = g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value;
+                    return ret;
+                }
+                else if (convertToDouble(valueCall) == g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value){
+                    ret.variableType = STRINGVAR;
+                    ret.result.strVal = g_enums.items[i].enumValues.items[j]->data.enumValuesNode->name;
+                    return ret;
                 }
             }
         }
@@ -339,8 +347,15 @@ binOpResult* evalBinOp(Node* node){
         return res;
     }
     if (node->type == ENUMACESS){
-        res->varType = FLOATVAR;
-        res->value.floatVar = getEnumValue(node->data.enumAccessNode->namespace, node->data.enumAccessNode->enumName, node->data.enumAccessNode->accessorName, node->pos);
+        enumResult enumRes = getEnumValue(node->data.enumAccessNode->namespace, node->data.enumAccessNode->enumName, node->data.enumAccessNode->accessorName, node->pos);
+        if (enumRes.variableType == FLOATVAR){
+            res->varType = FLOATVAR;
+            res->value.floatVar = enumRes.result.doubleVal;
+        }
+        else if (enumRes.variableType == STRINGVAR){
+            res->varType = STRINGVAR;
+            res->value.stringVal = enumRes.result.strVal;
+        }
 
         return res;
     }
@@ -1240,8 +1255,14 @@ void parseFunctionCall_(Node* node){
         }
         else if (node->data.functionCall->inputs.items[i]->type == ENUMACESS){
             enumAccessNode* ref = node->data.functionCall->inputs.items[i]->data.enumAccessNode;
-
-            tempVar = (varStruct){.index = g_vars.count, .type = "float", .name = g_funcs.items[index].inputs.items[i]->data.variableNode->name, .data.floatVal = getEnumValue(ref->namespace, ref->enumName, ref->accessorName, node->data.functionCall->inputs.items[i]->pos), .intialised = 1, .typedVar = FLOATVAR };
+            enumResult enumRes = getEnumValue(ref->namespace, ref->enumName, ref->accessorName, node->data.functionCall->inputs.items[i]->pos);
+            
+            if (enumRes.variableType == FLOATVAR){
+                tempVar = (varStruct){.index = g_vars.count, .type = "float", .name = g_funcs.items[index].inputs.items[i]->data.variableNode->name, .data.floatVal = enumRes.result.doubleVal, .intialised = 1, .typedVar = FLOATVAR };
+            }
+            else if (enumRes.variableType == STRINGVAR){
+                tempVar = (varStruct){.index = g_vars.count, .type = "string", .name = g_funcs.items[index].inputs.items[i]->data.variableNode->name, .data.arrayVar.value.stringValue = enumRes.result.strVal, .data.arrayVar.length = strlen(enumRes.result.strVal), .intialised = 1, .typedVar = STRINGVAR };
+            }
         }
         else if (node->data.functionCall->inputs.items[i]->type == STRUCTACCESS) {
             structAccessNode* ref = node->data.functionCall->inputs.items[i]->data.structAccessNode;
