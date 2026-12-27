@@ -63,12 +63,27 @@ enumResult getEnumValue(int namespace, char* name, char* valueCall, Position* po
     for (int i = 0; i < g_enums.count; i++){
         if (g_enums.items[i].namespace == namespace && strcmp(g_enums.items[i].name, name) == 0){
             for (int j = 0; j < g_enums.items[i].enumValues.count; j++){
+                int indexVar = getVarIndexByName(valueCall);
+                double valueToFind = 0;
+                if (indexVar != -1){
+                    if (g_vars.items[indexVar].typedVar == INTVAR){
+                        valueToFind = g_vars.items[indexVar].data.intVal;
+                    }
+                    else if (g_vars.items[indexVar].typedVar == FLOATVAR){
+                        valueToFind = g_vars.items[indexVar].data.floatVal;
+                    }
+                    else{
+                        raiseRuntimeErrorMacro(*pos, "Type is not supported into enum as a variable");
+                    }
+                }
+
+
                 if (strcmp(valueCall, g_enums.items[i].enumValues.items[j]->data.enumValuesNode->name) == 0){
                     ret.variableType = FLOATVAR;
                     ret.result.doubleVal = g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value;
                     return ret;
                 }
-                else if (convertToDouble(valueCall) == g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value){
+                else if (convertToDouble(valueCall) == g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value || (valueToFind == g_enums.items[i].enumValues.items[j]->data.enumValuesNode->value && indexVar != -1)){
                     ret.variableType = STRINGVAR;
                     ret.result.strVal = g_enums.items[i].enumValues.items[j]->data.enumValuesNode->name;
                     return ret;

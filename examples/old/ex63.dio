@@ -25,6 +25,11 @@ STD->out(a)
 
 STD->out(test->EnumTest->1)
 
+int y = 1
+
+STD->out(test->EnumTest->y)
+
+
 >> testing Structs
 
 >>@StructTest a;
