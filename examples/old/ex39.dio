@@ -1,3 +1,5 @@
+#include <STD>
+
 def a()::int
     return 1 + 5
 end

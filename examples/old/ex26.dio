@@ -1,3 +1,5 @@
+#include <STD>
+
 >>This prints 0, but at least OUT works!
 def b(int : c)
     STD->out(c)

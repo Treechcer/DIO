@@ -1,3 +1,5 @@
+#include <STD>
+
 STD->SUMOUT(1, 5)
 
 >>this tests SUMOUT STD function

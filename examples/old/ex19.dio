@@ -1,1 +1,3 @@
+#include <STD>
+
 STD->out("Hello World")

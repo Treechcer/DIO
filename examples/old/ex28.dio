@@ -1,3 +1,5 @@
+#include <STD>
+
 def a(int : b)
     STD->out(b)
 end

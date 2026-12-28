@@ -1,3 +1,5 @@
+#include <STD>
+
 #namespace t
 
 def a()::int

@@ -1,5 +1,7 @@
 >> functions and namespaces
 
+#include <STD>
+
 >*
 All funtions have namespaces, as we used the length or out
 we used "STD->out" where the STD is the namespaces

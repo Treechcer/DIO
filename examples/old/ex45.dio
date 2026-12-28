@@ -1,3 +1,5 @@
+#include <STD>
+
 string a = STD->input("input test: ")
 
 STD->out(a)

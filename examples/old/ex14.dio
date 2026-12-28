@@ -1,3 +1,5 @@
+#include <STD>
+
 int x = maybe + maybe * 10;
 
 STD->out(x)

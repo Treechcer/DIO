@@ -530,6 +530,9 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                                 fileNext.content = getSTD();
                                 activeteLowLevelFuncs("STD");
                             }
+                            else{
+                                raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "This name is not part of STD library.");
+                            }
                         }
                         else if (fileNext.exists == 0) {
                             raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "File does not exist or could not be access by the OS.");

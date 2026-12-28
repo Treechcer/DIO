@@ -1,3 +1,5 @@
+#include <STD>
+
 #def a: int a = 7;
 
 #use a

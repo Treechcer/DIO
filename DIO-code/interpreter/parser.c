@@ -116,7 +116,7 @@ void callLowLevelFunc(int index, Node* node){
     funcType type = g_funcs.items[index].funcType;
 
     if (g_funcs.items[index].initialised == 0){
-        raiseRuntimeErrorMacro(*node->pos, "This function was not activated, maybe try #import <STD>?");
+        raiseRuntimeErrorMacro(*node->pos, "This function was not activated, maybe try #include <STD>?");
     }
 
     if (type == OUT){

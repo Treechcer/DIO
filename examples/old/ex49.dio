@@ -1,3 +1,5 @@
+#include <STD>
+
 string pla = $PLATFORM
 
 STD->out(pla)

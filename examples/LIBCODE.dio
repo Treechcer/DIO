@@ -1,3 +1,5 @@
+#include <STD>
+
 #namespace lib
 
 def public libraryFunc()

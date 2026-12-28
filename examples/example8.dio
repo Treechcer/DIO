@@ -6,8 +6,11 @@ the way to import it is with middle processor command
 > NOTE: for this to work you have to execute this in correct folder
 if you try to execute it from root of repo it'll not work
 
+The reason STD is between <> is because
+the standard library has to be import that way
+any nonSTD name will not work
 *<
-
+#include <STD>
 #include LIBCODE.dio
 
 #namespace notLib

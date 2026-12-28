@@ -1,3 +1,5 @@
+#include <STD>
+
 def outOne(int : input)
     STD->out(input)
 end

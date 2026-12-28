@@ -1,3 +1,5 @@
+#include <STD>
+
 STD->warning("test warning")
 
 STD->error("test error")

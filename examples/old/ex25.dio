@@ -1,3 +1,5 @@
+#include <STD>
+
 def arTake(int : arr)
     STD->out(arr)
 end

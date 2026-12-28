@@ -1,5 +1,7 @@
 char* getSTD(){
     return "\
+#pragma once\n\
+\n\
 #namespace STD\n\
 \n\
 def SUMOUT(int : a, int : b)\n\

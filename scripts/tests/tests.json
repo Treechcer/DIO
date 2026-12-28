@@ -1,7 +1,7 @@
 [
     {
         "testIdentifier" : "testing out",
-        "code" : "STD->out(\"a\")",
+        "code" : "#include <STD>\nSTD->out(\"a\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "a"
@@ -10,7 +10,7 @@
     },
     {
         "testIdentifier" : "testing out int",
-        "code" : "STD->out(15)",
+        "code" : "#include <STD>\nSTD->out(15)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "15.0"
@@ -19,7 +19,7 @@
     },
     {
         "testIdentifier" : "testing out true",
-        "code" : "STD->out(true)",
+        "code" : "#include <STD>\nSTD->out(true)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "1.0"
@@ -28,7 +28,7 @@
     },
     {
         "testIdentifier" : "testing out false",
-        "code" : "STD->out(false)",
+        "code" : "#include <STD>\nSTD->out(false)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0"
@@ -37,7 +37,7 @@
     },
     {
         "testIdentifier" : "testing out variable",
-        "code" : "int a = 7; STD->out(a)",
+        "code" : "#include <STD>\nint a = 7; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "7.0"
@@ -46,7 +46,7 @@
     },
     {
         "testIdentifier" : "testing out binary operator (+)",
-        "code" : "STD->out(7 + 5)",
+        "code" : "#include <STD>\nSTD->out(7 + 5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "12.0"
@@ -55,7 +55,7 @@
     },
     {
         "testIdentifier" : "testing out binary operator (-)",
-        "code" : "STD->out(7 - 5)",
+        "code" : "#include <STD>\nSTD->out(7 - 5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "2.0"
@@ -64,7 +64,7 @@
     },
     {
         "testIdentifier" : "testing out binary operator (*)",
-        "code" : "STD->out(7 * 5)",
+        "code" : "#include <STD>\nSTD->out(7 * 5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "35.0"
@@ -73,7 +73,7 @@
     },
     {
         "testIdentifier" : "testing out binary operator (/)",
-        "code" : "STD->out(10 / 5)",
+        "code" : "#include <STD>\nSTD->out(10 / 5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "2.0"
@@ -82,7 +82,7 @@
     },
     {
         "testIdentifier" : "for loop teting",
-        "code" : "for (int i = 0; i < 3; i = i + 1); STD->out(i); end",
+        "code" : "#include <STD>\nfor (int i = 0; i < 3; i = i + 1); STD->out(i); end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0"
@@ -91,7 +91,7 @@
     },
     {
         "testIdentifier" : "for loop teting (reverse)",
-        "code" : "for (int i = 3; i > 0; i = i - 1); STD->out(i); end",
+        "code" : "#include <STD>\nfor (int i = 3; i > 0; i = i - 1); STD->out(i); end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.0\n2.0\n1.0\n"
@@ -100,7 +100,7 @@
     },
     {
         "testIdentifier" : "while loop teting",
-        "code" : "int i = 0; while (i < 3); STD->out(i); i = i + 1; end",
+        "code" : "#include <STD>\nint i = 0; while (i < 3); STD->out(i); i = i + 1; end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0"
@@ -109,7 +109,7 @@
     },
     {
         "testIdentifier" : "while loop teting (rev)",
-        "code" : "int i = 3; while (i > 0); STD->out(i); i = i - 1; end",
+        "code" : "#include <STD>\nint i = 3; while (i > 0); STD->out(i); i = i - 1; end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.0\n2.0\n1.0\n"
@@ -118,7 +118,7 @@
     },
     {
         "testIdentifier" : "while loop teting (float)",
-        "code" : "int i = 0; while (i < 0.6); STD->out(i); i = i + 0.2; end",
+        "code" : "#include <STD>\nint i = 0; while (i < 0.6); STD->out(i); i = i + 0.2; end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n0.2\n0.4\n"
@@ -127,7 +127,7 @@
     },
     {
         "testIdentifier" : "goto loop testing",
-        "code" : "int i = 0; ::loopstart::; STD->out(i); i = i + 1; goto (i < 3) ::loopstart::;",
+        "code" : "#include <STD>\nint i = 0; ::loopstart::; STD->out(i); i = i + 1; goto (i < 3) ::loopstart::;",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0"
@@ -136,7 +136,7 @@
     },
     {
         "testIdentifier" : "branching test (IF)",
-        "code" : "int i = 0; if (i == 0); STD->out(\"if\"); elseif (i == 1); STD->out(\"elseif\"); else STD->out(\"else\") end;",
+        "code" : "#include <STD>\nint i = 0; if (i == 0); STD->out(\"if\"); elseif (i == 1); STD->out(\"elseif\"); else STD->out(\"else\") end;",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "if"
@@ -145,7 +145,7 @@
     },
     {
         "testIdentifier" : "branching test (ELSEIF)",
-        "code" : "int i = 1; if (i == 0); STD->out(\"if\"); elseif (i == 1); STD->out(\"elseif\"); else STD->out(\"else\") end;",
+        "code" : "#include <STD>\nint i = 1; if (i == 0); STD->out(\"if\"); elseif (i == 1); STD->out(\"elseif\"); else STD->out(\"else\") end;",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "elseif"
@@ -154,7 +154,7 @@
     },
     {
         "testIdentifier" : "branching test (ELSE)",
-        "code" : "int i = 3; if (i == 0); STD->out(\"if\"); elseif (i == 7); STD->out(\"elseif\"); else STD->out(\"else\") end;",
+        "code" : "#include <STD>\nint i = 3; if (i == 0); STD->out(\"if\"); elseif (i == 7); STD->out(\"elseif\"); else STD->out(\"else\") end;",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "else"
@@ -163,7 +163,7 @@
     },
     {
         "testIdentifier" : "function call (non-std)",
-        "code" : "def a(); STD->out(7); end; a();",
+        "code" : "#include <STD>\ndef a(); STD->out(7); end; a();",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "7.0"
@@ -172,7 +172,7 @@
     },
     {
         "testIdentifier" : "function call param (non-std)",
-        "code" : "def a(int : b); STD->out(b); end; a(12);",
+        "code" : "#include <STD>\ndef a(int : b); STD->out(b); end; a(12);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "12.0"
@@ -181,7 +181,7 @@
     },
     {
         "testIdentifier" : "function call multi param (non-std)",
-        "code" : "def a(int : b, int : c); STD->out(b + c); end; a(12, 3);",
+        "code" : "#include <STD>\ndef a(int : b, int : c); STD->out(b + c); end; a(12, 3);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "15.0"
@@ -190,7 +190,7 @@
     },
     {
         "testIdentifier" : "chain function call",
-        "code" : "def a()::int; return 7; end; def b(int : a)::void; STD->out(a); end; def c(int : a)::int; return a + 1; end; int retVal = a():c(); b(retVal)",
+        "code" : "#include <STD>\ndef a()::int; return 7; end; def b(int : a)::void; STD->out(a); end; def c(int : a)::int; return a + 1; end; int retVal = a():c(); b(retVal)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "8.0"
@@ -217,7 +217,7 @@
     },
     {
         "testIdentifier" : "array adding",
-        "code" : "int arr = {1,2,3,4}; arr[1] = 67; STD->out(arr);",
+        "code" : "#include <STD>\nint arr = {1,2,3,4}; arr[1] = 67; STD->out(arr);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "{1.0, 67.0, 3.0, 4.0}"
@@ -226,7 +226,7 @@
     },
     {
         "testIdentifier" : "array adding array",
-        "code" : "int arr = {1,2,3,4}; arr[1] = {1, 2, 3}; STD->out(arr);",
+        "code" : "#include <STD>\nint arr = {1,2,3,4}; arr[1] = {1, 2, 3}; STD->out(arr);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "{1.0, 1.0, 2.0, 3.0, 3.0, 4.0}"
@@ -235,7 +235,7 @@
     },
     {
         "testIdentifier" : "string adding",
-        "code" : "string a = \"Hello\"; a[2] = \"L\"; STD->out(a)",
+        "code" : "#include <STD>\nstring a = \"Hello\"; a[2] = \"L\"; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "HeLlo"
@@ -244,7 +244,7 @@
     },
     {
         "testIdentifier" : "string adding more chars",
-        "code" : "string a = \"Hello\"; a[2] = \"LAL\"; STD->out(a)",
+        "code" : "#include <STD>\nstring a = \"Hello\"; a[2] = \"LAL\"; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "HeLALlo"
@@ -253,7 +253,7 @@
     },
     {
         "testIdentifier" : "Increment test",
-        "code" : "int a = 7; STD->out(a++)",
+        "code" : "#include <STD>\nint a = 7; STD->out(a++)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "8.0"
@@ -262,7 +262,7 @@
     },
     {
         "testIdentifier" : "decrement test",
-        "code" : "int a = 7; STD->out(a--)",
+        "code" : "#include <STD>\nint a = 7; STD->out(a--)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "6.0"
@@ -271,7 +271,7 @@
     },
     {
         "testIdentifier" : "Looper increment test",
-        "code" : "for (int i = 0; i < 3; i+++); STD->out(i); end",
+        "code" : "#include <STD>\nfor (int i = 0; i < 3; i+++); STD->out(i); end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0\n"
@@ -280,7 +280,7 @@
     },
     {
         "testIdentifier" : "Looper decremenet test",
-        "code" : "for (int i = 3; i > 0; i---); STD->out(i); end",
+        "code" : "#include <STD>\nfor (int i = 3; i > 0; i---); STD->out(i); end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.0\n2.0\n1.0\n"
@@ -289,7 +289,7 @@
     },
     {
         "testIdentifier" : "walrus test (+)",
-        "code" : "int a = 7; a += 2; STD->out(a)",
+        "code" : "#include <STD>\nint a = 7; a += 2; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "9.0"
@@ -298,7 +298,7 @@
     },
     {
         "testIdentifier" : "walrus test (-)",
-        "code" : "int a = 7; a -= 2; STD->out(a)",
+        "code" : "#include <STD>\nint a = 7; a -= 2; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "5.0"
@@ -307,7 +307,7 @@
     },
         {
         "testIdentifier" : "walrus test (*)",
-        "code" : "int a = 7; a *= 2; STD->out(a)",
+        "code" : "#include <STD>\nint a = 7; a *= 2; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "14.0"
@@ -316,7 +316,7 @@
     },
     {
         "testIdentifier" : "walrus test (/)",
-        "code" : "int a = 7; a /= 2; STD->out(a)",
+        "code" : "#include <STD>\nint a = 7; a /= 2; STD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.5"
@@ -325,7 +325,7 @@
     },
     {
         "testIdentifier" : "int func return",
-        "code" : "def a()::int; return 6; end; int output = a(); STD->out(output);",
+        "code" : "#include <STD>\ndef a()::int; return 6; end; int output = a(); STD->out(output);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "6.0"
@@ -334,7 +334,7 @@
     },
     {
         "testIdentifier" : "float func return",
-        "code" : "def a()::float; return 7.0; end; float output = a(); STD->out(output);",
+        "code" : "#include <STD>\ndef a()::float; return 7.0; end; float output = a(); STD->out(output);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "7.0"
@@ -343,7 +343,7 @@
     },
     {
         "testIdentifier" : "string func return",
-        "code" : "def a()::string; return \"Hello, Dio!\"; end; string output = a(); STD->out(output);",
+        "code" : "#include <STD>\ndef a()::string; return \"Hello, Dio!\"; end; string output = a(); STD->out(output);",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "Hello, Dio!"
@@ -352,7 +352,7 @@
     },
     {
         "testIdentifier" : "special variables",
-        "code" : "string pat = $PLATFORM; STD->out(pat)",
+        "code" : "#include <STD>\nstring pat = $PLATFORM; STD->out(pat)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "WINDOWS|-|LINUX|-|APPLE|-|FREEBSD|-|ANDROID|-|WEB|-|UNKNOWN"
@@ -433,7 +433,7 @@
     },
     {
         "testIdentifier" : "Incorrect File End",
-        "code" : "STD->out(\"Should never run!\")",
+        "code" : "#include <STD>\nSTD->out(\"Should never run!\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "ERROR: main.c"
@@ -443,7 +443,7 @@
     },
     {
         "testIdentifier" : "Dio file end (.dio)",
-        "code" : "STD->out(\"Should work\")",
+        "code" : "#include <STD>\nSTD->out(\"Should work\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "Should work"
@@ -453,7 +453,7 @@
     },
     {
         "testIdentifier" : "Dio file end (.diogenes)",
-        "code" : "STD->out(\"Should work\")",
+        "code" : "#include <STD>\nSTD->out(\"Should work\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "Should work"
@@ -463,7 +463,7 @@
     },
     {
         "testIdentifier" : "Dio file end (.diogenesdesinope)",
-        "code" : "STD->out(\"Should work\")",
+        "code" : "#include <STD>\nSTD->out(\"Should work\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "Should work"
@@ -473,7 +473,7 @@
     },
     {
         "testIdentifier" : "Dio file end (file does not exist)",
-        "code" : "STD->out(\"Should work\")",
+        "code" : "#include <STD>\nSTD->out(\"Should work\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "ERROR: main.c"
@@ -492,7 +492,7 @@
     },
     {
         "testIdentifier" : "single line comment",
-        "code" : "STD->out(\"pre\") >> ignoring\nSTD->out(\"after\")",
+        "code" : "#include <STD>\nSTD->out(\"pre\") >> ignoring\nSTD->out(\"after\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "pre\nafter"
@@ -501,7 +501,7 @@
     },
     {
         "testIdentifier" : "inline multi line comment",
-        "code" : ">* ignoring *< STD->out(\"after\")",
+        "code" : "#include <STD>\n>* ignoring *< STD->out(\"after\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "after"
@@ -510,7 +510,7 @@
     },
     {
         "testIdentifier" : "multi line comment",
-        "code" : ">*\nignoring\n*<\nSTD->out(\"ok\")",
+        "code" : "#include <STD>\n>*\nignoring\n*<\nSTD->out(\"ok\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "ok"
@@ -519,7 +519,7 @@
     },
     {
         "testIdentifier" : "single quoted string",
-        "code" : "STD->out('hello')",
+        "code" : "#include <STD>\nSTD->out('hello')",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "hello"
@@ -528,7 +528,7 @@
     },
     {
         "testIdentifier" : "float variable",
-        "code" : "float a = 2.5\nSTD->out(a)",
+        "code" : "#include <STD>\nfloat a = 2.5\nSTD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "2.5"
@@ -546,7 +546,7 @@
     },
     {
         "testIdentifier" : "false bool",
-        "code" : "bool a = false\nSTD->out(a)",
+        "code" : "#include <STD>\nbool a = false\nSTD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0"
@@ -555,7 +555,7 @@
     },
     {
         "testIdentifier" : "negative number",
-        "code" : "STD->out(-5)",
+        "code" : "#include <STD>\nSTD->out(-5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "-5.0"
@@ -564,7 +564,7 @@
     },
     {
         "testIdentifier" : "bracket in binop",
-        "code" : "int a = (3 - 1 + 2) * 2\nSTD->out(a)",
+        "code" : "#include <STD>\nint a = (3 - 1 + 2) * 2\nSTD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "8.0"
@@ -573,7 +573,7 @@
     },
     {
         "testIdentifier" : "array index",
-        "code" : "int a = {1,2,3}\nSTD->out(a[1])",
+        "code" : "#include <STD>\nint a = {1,2,3}\nSTD->out(a[1])",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "2.0"
@@ -582,7 +582,7 @@
     },
     {
         "testIdentifier" : "empty array STD out",
-        "code" : "int a = {}\nSTD->out(a)",
+        "code" : "#include <STD>\nint a = {}\nSTD->out(a)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "{}"
@@ -591,7 +591,7 @@
     },
     {
         "testIdentifier" : "condition operator (>=)",
-        "code" : "if (2 >= 2) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (2 >= 2) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "yes"
@@ -600,7 +600,7 @@
     },
     {
         "testIdentifier" : "condition operator (<=)",
-        "code" : "if (2 <= 1) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (2 <= 1) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "no"
@@ -609,7 +609,7 @@
     },
     {
         "testIdentifier" : "condition operator (||)",
-        "code" : "if (0 || 1) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (0 || 1) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "yes"
@@ -618,7 +618,7 @@
     },
     {
         "testIdentifier" : "condition operator (&&)",
-        "code" : "if (1 && 0) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (1 && 0) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "no"
@@ -627,7 +627,7 @@
     },
     {
         "testIdentifier" : "condition operator (!)",
-        "code" : "if (!0) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (!0) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "yes"
@@ -636,7 +636,7 @@
     },
     {
         "testIdentifier" : "condition operator (-or)",
-        "code" : "if (0 -or 1) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (0 -or 1) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "yes"
@@ -645,7 +645,7 @@
     },
     {
         "testIdentifier" : "condition operator (-and)",
-        "code" : "if (1 -and 1) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (1 -and 1) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "yes"
@@ -654,7 +654,7 @@
     },
     {
         "testIdentifier" : "condition operator (-not)",
-        "code" : "if (-not 1) STD->out(\"yes\") else STD->out(\"no\") end",
+        "code" : "#include <STD>\nif (-not 1) STD->out(\"yes\") else STD->out(\"no\") end",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "no"
@@ -663,7 +663,7 @@
     },
     {
         "testIdentifier" : "nested if",
-        "code" : "if (1)\nif (1) STD->out(\"inside\") end\nend",
+        "code" : "#include <STD>\nif (1)\nif (1) STD->out(\"inside\") end\nend",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "inside"
@@ -672,7 +672,7 @@
     },
     {
         "testIdentifier" : "walrus operator while loop",
-        "code" : "int i = 0\nwhile (i < 3)\nSTD->out(i)\ni += 1\nend",
+        "code" : "#include <STD>\nint i = 0\nwhile (i < 3)\nSTD->out(i)\ni += 1\nend",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0"
@@ -681,7 +681,7 @@
     },
     {
         "testIdentifier" : "multiple statements one line",
-        "code" : "int a = 1; int b = 2; STD->out(a + b)",
+        "code" : "#include <STD>\nint a = 1; int b = 2; STD->out(a + b)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.0"
@@ -690,7 +690,7 @@
     },
     {
         "testIdentifier" : "STD->length (num array)",
-        "code" : "int a = {1,2,3}\nint len = STD->length(a)\nSTD->out(len)",
+        "code" : "#include <STD>\nint a = {1,2,3}\nint len = STD->length(a)\nSTD->out(len)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "3.0"
@@ -699,7 +699,7 @@
     },
     {
         "testIdentifier" : "STD->length (string)",
-        "code" : "string s = \"Hello\"\nint len = STD->length(s)\nSTD->out(len)",
+        "code" : "#include <STD>\nstring s = \"Hello\"\nint len = STD->length(s)\nSTD->out(len)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "5.0"
@@ -708,7 +708,7 @@
     },
     {
         "testIdentifier" : "STD->type (int)",
-        "code" : "int a = 1\nstring t = STD->type(a)\nSTD->out(t)",
+        "code" : "#include <STD>\nint a = 1\nstring t = STD->type(a)\nSTD->out(t)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "FLOAT"
@@ -717,7 +717,7 @@
     },
     {
         "testIdentifier" : "STD->type (string)",
-        "code" : "string a = \"x\"\nstring t = STD->type(a)\nSTD->out(t)",
+        "code" : "#include <STD>\nstring a = \"x\"\nstring t = STD->type(a)\nSTD->out(t)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "STRING"
@@ -726,7 +726,7 @@
     },
     {
         "testIdentifier" : "STD->type (num array)",
-        "code" : "int a = {1,2}\nstring t = STD->type(a)\nSTD->out(t)",
+        "code" : "#include <STD>\nint a = {1,2}\nstring t = STD->type(a)\nSTD->out(t)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "INT[]"
@@ -735,7 +735,7 @@
     },
     {
         "testIdentifier" : "any func param",
-        "code" : "def a(any : b)\nstring t = STD->type(b)\nSTD->out(t)\nend\na(10)\na(\"Hi\")",
+        "code" : "#include <STD>\ndef a(any : b)\nstring t = STD->type(b)\nSTD->out(t)\nend\na(10)\na(\"Hi\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "FLOAT\nSTRING"
@@ -744,7 +744,7 @@
     },
     {
         "testIdentifier" : "STD->exec",
-        "code" : "STD->exec(\"echo hi\")",
+        "code" : "#include <STD>\nSTD->exec(\"echo hi\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "hi"
@@ -753,7 +753,7 @@
     },
     {
         "testIdentifier" : "STD->error",
-        "code" : "STD->error(\"oopy doopy\")",
+        "code" : "#include <STD>\nSTD->error(\"oopy doopy\")",
         "expectedReturnCode" : 3,
         "expectedOutput" : [
             "ERROR: parser.c"
@@ -762,7 +762,7 @@
     },
     {
         "testIdentifier" : "STD->exit",
-        "code" : "STD->out(\"before\")\nSTD->exit()\nSTD->out(\"after\")",
+        "code" : "#include <STD>\nSTD->out(\"before\")\nSTD->exit()\nSTD->out(\"after\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "before\nExiting."
@@ -771,7 +771,7 @@
     },
     {
         "testIdentifier" : "exit keyword",
-        "code" : "STD->out(\"before\")\nexit\nSTD->out(\"after\")",
+        "code" : "#include <STD>\nSTD->out(\"before\")\nexit\nSTD->out(\"after\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "before\nExiting."
@@ -780,7 +780,7 @@
     },
     {
         "testIdentifier" : "special var VERSION",
-        "code" : "string v = $VERSION\nSTD->out(v)",
+        "code" : "#include <STD>\nstring v = $VERSION\nSTD->out(v)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.1.0|-|0.1.1|-|0.2.0"
@@ -789,7 +789,7 @@
     },
     {
         "testIdentifier" : "macro def and use",
-        "code" : "#def x: STD->out(\"macro test\")\n#use x",
+        "code" : "#include <STD>\n#def x: STD->out(\"macro test\")\n#use x",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "macro test"
@@ -807,7 +807,7 @@
     },
     {
         "testIdentifier" : "private function fail call",
-        "code" : "#namespace a\ndef private f()\nSTD->out(\"private\")\nend\n#namespace b\na->f()",
+        "code" : "#include <STD>\n#namespace a\ndef private f()\nSTD->out(\"private\")\nend\n#namespace b\na->f()",
         "expectedReturnCode" : 3,
         "expectedOutput" : [
             "ERROR: parser.c"
@@ -816,7 +816,7 @@
     },
     {
         "testIdentifier" : "division by zero",
-        "code" : "STD->out(5 / 0)",
+        "code" : "#include <STD>\nSTD->out(5 / 0)",
         "expectedReturnCode" : 3,
         "expectedOutput" : [
             "ERROR: parser.c"
@@ -834,7 +834,7 @@
     },
     {
         "testIdentifier" : "string concat",
-        "code" : "string a = \"ac\"\nstring b = \"dc\"\nSTD->out(a + b)",
+        "code" : "#include <STD>\nstring a = \"ac\"\nstring b = \"dc\"\nSTD->out(a + b)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "acdc"
@@ -843,7 +843,7 @@
     },
     {
         "testIdentifier" : "non conditional goto",
-        "code" : "goto ::skip::\nSTD->out(\"bad\")\n::skip::\nSTD->out(\"good\")",
+        "code" : "#include <STD>\ngoto ::skip::\nSTD->out(\"bad\")\n::skip::\nSTD->out(\"good\")",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "good"
@@ -852,7 +852,7 @@
     },
     {
         "testIdentifier" : "maybe bool",
-        "code" : "STD->out(maybe)",
+        "code" : "#include <STD>\nSTD->out(maybe)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0|-|1.0"
@@ -861,7 +861,7 @@
     },
     {
         "testIdentifier" : "public function call",
-        "code" : "#namespace a\ndef public f()\nSTD->out(\"pub\")\nend\n#namespace b\na->f()",
+        "code" : "#include <STD>\n#namespace a\ndef public f()\nSTD->out(\"pub\")\nend\n#namespace b\na->f()",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "pub"
@@ -870,7 +870,7 @@
     },
     {
         "testIdentifier" : "walrus operator for loop",
-        "code" : "for (int i = 0; i < 3; i += 1)\nSTD->out(i)\nend",
+        "code" : "#include <STD>\nfor (int i = 0; i < 3; i += 1)\nSTD->out(i)\nend",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0\n2.0"
@@ -879,7 +879,7 @@
     },
     {
         "testIdentifier" : "bool non 1 or 0 declaration",
-        "code" : "bool b = 5\nSTD->out(b)",
+        "code" : "#include <STD>\nbool b = 5\nSTD->out(b)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "1.0"
@@ -888,7 +888,7 @@
     },
     {
         "testIdentifier" : "comparison (>=)",
-        "code" : "STD->out(2 >= 3)",
+        "code" : "#include <STD>\nSTD->out(2 >= 3)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0"
@@ -897,7 +897,7 @@
     },
     {
         "testIdentifier" : "comparison (<=)",
-        "code" : "STD->out(2 <= 2)",
+        "code" : "#include <STD>\nSTD->out(2 <= 2)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "1.0"
@@ -906,7 +906,7 @@
     },
     {
         "testIdentifier" : "comparison (!=)",
-        "code" : "STD->out(2 != 2)",
+        "code" : "#include <STD>\nSTD->out(2 != 2)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0"
@@ -915,7 +915,7 @@
     },
     {
         "testIdentifier" : "logical operators",
-        "code" : "STD->out(1 && 0)\nSTD->out(1 || 0)",
+        "code" : "#include <STD>\nSTD->out(1 && 0)\nSTD->out(1 || 0)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "0.0\n1.0"
@@ -924,7 +924,7 @@
     },
     {
         "testIdentifier" : "too few arguments",
-        "code" : "def a(int : x)\nSTD->out(x)\nend\na()",
+        "code" : "#include <STD>\ndef a(int : x)\nSTD->out(x)\nend\na()",
         "expectedReturnCode" : 3,
         "expectedOutput" : [
             "ERROR: parser.c"
@@ -933,7 +933,7 @@
     },
     {
         "testIdentifier" : "duplicate func definition",
-        "code" : "def a()\nSTD->out(\"x\")\nend\ndef a()\nSTD->out(\"y\")\nend\na()",
+        "code" : "#include <STD>\ndef a()\nSTD->out(\"x\")\nend\ndef a()\nSTD->out(\"y\")\nend\na()",
         "expectedReturnCode" : 3,
         "expectedOutput" : [
             "ERROR: parser.c"
@@ -942,7 +942,7 @@
     },
     {
         "testIdentifier" : "float function parameter",
-        "code" : "def a(float : x)\nSTD->out(x)\nend\na(1.5)",
+        "code" : "#include <STD>\ndef a(float : x)\nSTD->out(x)\nend\na(1.5)",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "1.5"

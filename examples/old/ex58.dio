@@ -1,3 +1,5 @@
+#include <STD>
+
 def a(any : b)
     string typeName = type(b)
     STD->out(typeName)

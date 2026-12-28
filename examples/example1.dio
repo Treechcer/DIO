@@ -1,5 +1,8 @@
 >> STD is namespace of Standard Library functions
 >> Function out takes any input that will be printed to the console
+>> Fot you to use any STD function you have to inoirt it
+
+#include <STD>
 
 #namespace example1
 
