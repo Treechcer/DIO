@@ -516,7 +516,8 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                     }
 
                     dynamicChar arg = {0,0,0};
-                    while ((isAlpha(c) || c == '/' || c == '\\' || c == '.' || isDigit(c) || c == '<' || c == '>') && (c != '\0' && c != '\n' && c != ';') || c == ' ') {
+                    //can I just skip the ' ' otherwise iporting will be annoying
+                    while ((isAlpha(c) || c == '/' || c == '\\' || c == '.' || isDigit(c) || c == '<' || c == '>') && (c != '\0' && c != '\n' && c != ';') /*|| c == ' '*/) {
                         DYN_PUSH(c, arg);
                         c = moveByChar(&code, &line, &charPos_, 1);
                     }

@@ -1,3 +1,9 @@
+>*
+Pragma once should be used in all libraries, it makes
+it so this file ins't read more than once in the lexer
+without it, it could break if more files would depends
+on this library
+*<
 #pragma once
 #include <STD>
 
