@@ -1,3 +1,5 @@
+#include <STD>
+
 >> working with lists and arrays
 
 string str = "Hello"

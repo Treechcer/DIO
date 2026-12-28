@@ -1325,6 +1325,9 @@ Node* parseGenericNode(dynamicToken* toks){
 }
 
 Node* buildAst(dynamicToken toks){
+    if (toks.count == 0){
+        exit(0);
+    }
     Node* nodes = parseProgram(&toks);
     DYN_ARR_FREE(toks);
     g_index = 0;

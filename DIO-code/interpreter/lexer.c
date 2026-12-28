@@ -132,6 +132,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
         //we will redefine canLoadMoreThanOnce!
         FileImport a = (FileImport){.name = fileName, .canLoadMoreThanOnce = 1, .loadedTimes = 1, .index = indexFile};
         DYN_PUSH(a, g_fileImports);
+        indexFile = g_fileImports.count - 1;
     }
     else if (g_fileImports.items[indexFile].canLoadMoreThanOnce == 0){
         return toks;
@@ -624,7 +625,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                     else if (strcmp(action.items, "pragma") == 0){
                         if (strcmp(arg.items, "once") == 0){
                             g_fileImports.items[indexFile].canLoadMoreThanOnce = 0;
-                            return toks;
+                            //return toks;
                         }
                         else{
                             raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "Unknown pragma argument.")

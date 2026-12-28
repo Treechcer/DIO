@@ -1,7 +1,7 @@
 #include <STD>
 
 def a(any : b)
-    string typeName = type(b)
+    string typeName = STD->type(b)
     STD->out(typeName)
 end
 
