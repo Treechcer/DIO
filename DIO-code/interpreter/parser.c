@@ -95,15 +95,30 @@ enumResult getEnumValue(int namespace, char* name, char* valueCall, Position* po
     raiseRuntimeErrorMacro(*pos, "Could not find specified enum or it's value in the namespace");
 }
 
-void createLowLevelFunc(char* name, dynamicNode inputs, variableTypes returnType, funcType funcType){
-    funcStruct tempFunc = {.index = g_funcs.count, .name = name, .initialised = 1, .codeBlock = NULL, .funcType = funcType, .returnType = returnType, .nameSpace = getNamespaceMap("STD"), .publicity = 1};
+void createLowLevelFunc(char* name, dynamicNode inputs, variableTypes returnType, funcType funcType, char* namespace){
+    funcStruct tempFunc = {.index = g_funcs.count, .name = name, .initialised = 0, .codeBlock = NULL, .funcType = funcType, .returnType = returnType, .nameSpace = getNamespaceMap(namespace), .publicity = 1};
     tempFunc.inputs = inputs;
     DYN_PUSH(tempFunc, g_funcs);
+}
+
+void activeteLowLevelFuncs(char* namespace){
+    int ns = getNamespaceMap(namespace);
+
+    for (int i = 0; i < g_funcs.count; i++){
+        if (g_funcs.items[i].nameSpace == ns){
+            g_funcs.items[i].initialised = 1;
+        } 
+    }
 }
 
 void callLowLevelFunc(int index, Node* node){
     program.funcReturn = NULL;
     funcType type = g_funcs.items[index].funcType;
+
+    if (g_funcs.items[index].initialised == 0){
+        raiseRuntimeErrorMacro(*node->pos, "This function was not activated, maybe try #import <STD>?");
+    }
+
     if (type == OUT){
         int varIndex = getVarIndexByName("a");
 

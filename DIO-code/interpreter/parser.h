@@ -126,8 +126,9 @@ typedef struct programState{
 
 void entryPointParser(Node* ast);
 void parse(Node* ast);
-void createLowLevelFunc(char* name, dynamicNode inputs, variableTypes returnType, funcType funcType);
+void createLowLevelFunc(char* name, dynamicNode inputs, variableTypes returnType, funcType funcType, char* namespace);
 void initLowLevelFuncs(void);
+void activeteLowLevelFuncs(char* namespace);
 
 STRUCT_DYNAMIC_ARR_MACRO(varStruct, dynamicVar)
 STRUCT_DYNAMIC_ARR_MACRO(funcStruct, dynamicFunc)

@@ -9,6 +9,7 @@
 #include "../app/app_info.h"
 #include "../libraries/data/globals.h"
 #include "../STD-lib/STD.h"
+#include "parser.h"
 
 typedef struct {
     char* name;
@@ -527,6 +528,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                             fileNext.exists = 1;
                             if (strcmp(arg.items, "<STD>") == 0){
                                 fileNext.content = getSTD();
+                                activeteLowLevelFuncs("STD");
                             }
                         }
                         else if (fileNext.exists == 0) {

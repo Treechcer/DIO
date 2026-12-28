@@ -19,6 +19,7 @@ void repl(char* filePath){
         dynamicToken STD = (dynamicToken){0,0,0};
         //keep STD for REPL?
         lex(getSTD(), "STDlib.dio", STD, 0, "STD", 0);
+        activeteLowLevelFuncs("STD");
         printf("DIO REPL>> ");
 
         if (fgets(buffer, sizeof(buffer), stdin) != NULL) {

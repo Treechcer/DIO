@@ -37,34 +37,34 @@ Node* createInput(char* name, variableTypes type){
 void initLowLevelFuncs(){
     dynamicNode inputs = {0,0,0};
     DYN_PUSH(createInput("a", UNKNOWNVARTYPE), inputs);
-    createLowLevelFunc("out", inputs, UNKNOWNVARTYPE, OUT);
+    createLowLevelFunc("out", inputs, UNKNOWNVARTYPE, OUT, "STD");
     
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", STRINGVAR), inputs);
-    createLowLevelFunc("exec", inputs, UNKNOWNVARTYPE, EXEC);
+    createLowLevelFunc("exec", inputs, UNKNOWNVARTYPE, EXEC, "STD");
 
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", STRINGVAR), inputs);
-    createLowLevelFunc("warning", inputs, UNKNOWNVARTYPE, WARNING);
+    createLowLevelFunc("warning", inputs, UNKNOWNVARTYPE, WARNING, "STD");
 
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", STRINGVAR), inputs);
-    createLowLevelFunc("error", inputs, UNKNOWNVARTYPE, ERROR);
+    createLowLevelFunc("error", inputs, UNKNOWNVARTYPE, ERROR, "STD");
 
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", UNKNOWNVARTYPE), inputs);
-    createLowLevelFunc("length", inputs, INTVAR, LENGTH);
+    createLowLevelFunc("length", inputs, INTVAR, LENGTH, "STD");
 
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", STRINGVAR), inputs);
-    createLowLevelFunc("input", inputs, STRINGVAR, INPUT);
+    createLowLevelFunc("input", inputs, STRINGVAR, INPUT, "STD");
 
     inputs = (dynamicNode){0,0,0};
     DYN_PUSH(createInput("a", UNKNOWNVARTYPE), inputs);
-    createLowLevelFunc("type", inputs, STRINGVAR, TYPE);
+    createLowLevelFunc("type", inputs, STRINGVAR, TYPE, "STD");
 
     inputs = (dynamicNode){0,0,0};
-    createLowLevelFunc("exit", inputs, STRINGVAR, EXIT);
+    createLowLevelFunc("exit", inputs, STRINGVAR, EXIT, "STD");
 }
 
 int main(int argc, char **argv){
