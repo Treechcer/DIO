@@ -12,7 +12,7 @@
 #include "../interpreter/token.h"
 #include "../libraries/helper_functions.h"
 #include "../libraries/errors.h"
-#include "../libraries/data/STD.h"
+#include "../STD-lib/STD.h"
 #include "linter.h"
 
 dynamicFile g_warnings = {0,0,0};
@@ -176,7 +176,7 @@ void runLinter(char* fileName){
     strcat(code, "\n>>");
 
     dynamicToken toks = {0,0,0};
-    toks = lex(code, fileName, lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 0, "", 0);
+    toks = lex(code, fileName, toks, 0, "", 0);
 
     checkNamespaces(toks);
 

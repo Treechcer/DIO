@@ -201,9 +201,11 @@ def makeRelease():
         print(f"Platform '{platform.system()}' is not planned to be supported, write your supported build or contact developers (via issue other means).")
 
 def makeSTDlib():
-    std = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "..", "scripts", "data"), "STD.dio")
-    stdC = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "libraries", "data"), "STD.c")
-    stdH = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "libraries", "data"), "STD.h")
+    std = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "..", "scripts", "Dio Standard Library"), "STD.dio")
+    stdC = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "STD-lib"), "STD.c")
+    stdH = os.path.join(os.path.join(os.path.abspath(os.path.curdir), "STD-lib"), "STD.h")
+    if not os.path.exists(os.path.join(os.path.join(os.path.abspath(os.path.curdir), "STD-lib"))):
+        os.mkdir(os.path.join(os.path.join(os.path.abspath(os.path.curdir), "STD-lib")))
     strStd = """char* getSTD(){
     return \"\\
 """

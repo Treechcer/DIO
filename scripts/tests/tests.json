@@ -798,7 +798,7 @@
     },
     {
         "testIdentifier" : "get file and test the code (examples/LIBCODE.dio)",
-        "code" : "#get examples/LIBCODE.dio\nlib->libraryFunc()",
+        "code" : "#include examples/LIBCODE.dio\nlib->libraryFunc()",
         "expectedReturnCode" : 0,
         "expectedOutput" : [
             "In library"

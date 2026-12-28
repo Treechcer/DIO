@@ -1,12 +1,12 @@
 #include <string.h>
 
-#include"../interpreter/token.h"
-#include"../libraries/dynamic_array.h"
-#include"../libraries/helper_functions.h"
-#include"../libraries/errors.h"
-#include"../interpreter/lexer.h"
-#include"../interpreter/parser.h"
-#include"../libraries/data/STD.h"
+#include "../interpreter/token.h"
+#include "../libraries/dynamic_array.h"
+#include "../libraries/helper_functions.h"
+#include "../libraries/errors.h"
+#include "../interpreter/lexer.h"
+#include "../interpreter/parser.h"
+#include "../STD-lib/STD.h"
 
 void repl(char* filePath){
     //TODO: fix???
@@ -17,6 +17,7 @@ void repl(char* filePath){
         int inputCount = 0;
         char buffer[4096];
         dynamicToken STD = (dynamicToken){0,0,0};
+        //keep STD for REPL?
         lex(getSTD(), "STDlib.dio", STD, 0, "STD", 0);
         printf("DIO REPL>> ");
 

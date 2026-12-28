@@ -242,7 +242,7 @@
     {
         "level": 4,
         "headerText": " namespace\n",
-        "textInParagraph": "Namespaces changes the \"name\" before using \"->\" when calling functions, one file can have more namespaces and they apply to code under them.After namespace you have to add the namespace name. This can be used as:\nfile main.dio:\n<pre><code>namespace main\n>>code\n</code></pre>file side.dio:\n<pre><code>namespace side\n>>code\n</code></pre>When you import it with #get side.dio, you'll be able to use side functions.\n"
+        "textInParagraph": "Namespaces changes the \"name\" before using \"->\" when calling functions, one file can have more namespaces and they apply to code under them.After namespace you have to add the namespace name. This can be used as:\nfile main.dio:\n<pre><code>namespace main\n>>code\n</code></pre>file side.dio:\n<pre><code>namespace side\n>>code\n</code></pre>When you import it with #include side.dio, you'll be able to use side functions.\n"
     },
     {
         "level": 3,

@@ -15,13 +15,13 @@
         ],
         "description": "Insert while loop block"
     },
-	"get": {
+	"include": {
         "scope": "plaintext",
-        "prefix": "#get",
+        "prefix": "#include",
         "body": [
-            "#get "
+            "#include "
         ],
-        "description": "Insert get"
+        "description": "Insert include"
     },
 	"comment": {
         "scope": "plaintext",

@@ -2,4 +2,4 @@
 
 STD->out("x")
 
-#get ex37.dio
+#include ex37.dio

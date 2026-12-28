@@ -14,7 +14,7 @@
 #include "../interpreter/token.h"
 #include "../interpreter/parser.h"
 #include "./input_args.h"
-#include "../libraries/data/STD.h"
+#include "../STD-lib/STD.h"
 #include "../libraries/helper_functions.h"
 #include "../libraries/errors.h"
 #include "../libraries/data/globals.h"
@@ -142,12 +142,12 @@ int main(int argc, char **argv){
 
         initLowLevelFuncs();
         dynamicToken toks = {0,0,0};
-        entryPointParser(buildAst(lex(code, realName, lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 1, "", 0)));
+        entryPointParser(buildAst(lex(code, realName, toks, 1, "", 0)));
     }
     else if (strcmp(arbitraryCodeExecute, "") != 0){
         initLowLevelFuncs();
         dynamicToken toks = {0,0,0};
-        entryPointParser(buildAst(lex(arbitraryCodeExecute, "CLI.dio", lex(getSTD(), "STDlib.dio", toks, 0, "STD", 0), 1, "", 0)));
+        entryPointParser(buildAst(lex(arbitraryCodeExecute, "CLI.dio", toks, 1, "", 0)));
     }
     
     return 0;

@@ -8,6 +8,7 @@
 #include "../libraries/helper_functions.h"
 #include "../app/app_info.h"
 #include "../libraries/data/globals.h"
+#include "../STD-lib/STD.h"
 
 typedef struct {
     char* name;
@@ -513,19 +514,22 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                     }
 
                     dynamicChar arg = {0,0,0};
-                    while ((isAlpha(c) || c == '/' || c == '\\' || c == '.' || isDigit(c)) && c != '\0' || c == ' ') {
+                    while ((isAlpha(c) || c == '/' || c == '\\' || c == '.' || isDigit(c) || c == '<' || c == '>') && c != '\0' || c == ' ') {
                         DYN_PUSH(c, arg);
                         c = moveByChar(&code, &line, &charPos_, 1);
                     }
                     DYN_PUSH('\0', arg);
                     //printf("%s\n", arg.items);
 
-                    if (strcmp(action.items, "get") == 0) {
-                        if (strcmp(arg.items, "alife") == 0){
-                            printf("Touch grass.\n");
-                        }
+                    if (strcmp(action.items, "include") == 0) {
                         fileReadReturn fileNext = readFile(arg.items);
-                        if (fileNext.exists == 0) {
+                        if (fileNext.exists == 0 && arg.items[0] == '<' && arg.items[arg.count - 2] == '>'){
+                            fileNext.exists = 1;
+                            if (strcmp(arg.items, "<STD>") == 0){
+                                fileNext.content = getSTD();
+                            }
+                        }
+                        else if (fileNext.exists == 0) {
                             raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "File does not exist or could not be access by the OS.");
                         }
 

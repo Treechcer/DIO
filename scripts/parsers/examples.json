@@ -58,7 +58,7 @@
         },
         {
             "file": "8",
-            "content": ">*\nTo use code from other library we have to import it\nthe way to import it is with middle processor command\n#get name\n\n> NOTE: for this to work you have to execute this in correct folder\nif you try to execute it from root of repo it'll not work\n\n*<\n\n#get LIBCODE.dio\n\n#namespace notLib\n\n>>defining namespace AFTER importing (importing could change your namespace!!)\n\n>>We know that the library uses namespace 'lib' and that it defines\n>>public functio 'libraryFunc()', we can now call it as:\n\nlib->libraryFunc()",
+            "content": ">*\nTo use code from other library we have to import it\nthe way to import it is with middle processor command\n#include name\n\n> NOTE: for this to work you have to execute this in correct folder\nif you try to execute it from root of repo it'll not work\n\n*<\n\n#include LIBCODE.dio\n\n#namespace notLib\n\n>>defining namespace AFTER importing (importing could change your namespace!!)\n\n>>We know that the library uses namespace 'lib' and that it defines\n>>public functio 'libraryFunc()', we can now call it as:\n\nlib->libraryFunc()",
             "output": {
                 "stdout": "",
                 "stderr": 1
@@ -277,7 +277,7 @@
             },
             {
                 "file": "21",
-                "content": "#get ex20.dio\n\n>> does whatever is in ex20",
+                "content": "#include ex20.dio\n\n>> does whatever is in ex20",
                 "output": {
                     "stdout": "",
                     "stderr": 1
@@ -333,7 +333,7 @@
             },
             {
                 "file": "36",
-                "content": ">>File ex37.dio imports this file, which should make it \"loop\", but because ex37.dio has \"pragma once\" it cannot be imported again.\n\nSTD->out(\"x\")\n\n#get ex37.dio",
+                "content": ">>File ex37.dio imports this file, which should make it \"loop\", but because ex37.dio has \"pragma once\" it cannot be imported again.\n\nSTD->out(\"x\")\n\n#include ex37.dio",
                 "output": {
                     "stdout": "",
                     "stderr": 1
@@ -501,7 +501,7 @@
             },
             {
                 "file": "37",
-                "content": "#pragma once\n\n#get ex36.dio",
+                "content": "#pragma once\n\n#include ex36.dio",
                 "output": {
                     "stdout": "",
                     "stderr": 0

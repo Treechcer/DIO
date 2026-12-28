@@ -539,7 +539,7 @@ namespace side
 >>code
 ```
 
-When you import it with #get side.dio, you'll be able to use side functions.
+When you import it with #include side.dio, you'll be able to use side functions.
 
 ### Special Variables
 
