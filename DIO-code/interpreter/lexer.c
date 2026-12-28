@@ -502,6 +502,9 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                 break;
             case '#':
                 c = moveByChar(&code, &line, &charPos_, 1); //#
+                while (c == ' ') {
+                    c = moveByChar(&code, &line, &charPos_, 1);
+                }
                 
                 if (isAlpha(c)) {
                     dynamicChar action = {0,0,0};
