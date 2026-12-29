@@ -295,6 +295,10 @@ end
 >>outputs 0 -> 9
 ```
 
+##### Break and Continue
+
+Break and continue are keywords in Dio. Break prematurely ends loops. Continue stops current iteration of loop and start the next one if there should be next one.
+
 ##### Loops with walrus operators, increments and loopers
 
 > Note: All these can be used elsewhere but I believe this is where they shine the most.
