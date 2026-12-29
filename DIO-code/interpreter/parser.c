@@ -1109,6 +1109,7 @@ void parseLoopNode(Node *node){
     if (node->data.loopNode->loopType == WHILE){
         binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
         while (res->value.floatVar){
+            free(res);
             parse(node->data.loopNode->codeBlock);
             res = evalBinOp(node->data.loopNode->binOpNode);
         }
@@ -1120,9 +1121,10 @@ void parseLoopNode(Node *node){
 
         binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
         while (res->value.floatVar){
-           parse(node->data.loopNode->codeBlock);
-           parseGeneric(node->data.loopNode->endStatement);
-           res = evalBinOp(node->data.loopNode->binOpNode);
+            free(res);
+            parse(node->data.loopNode->codeBlock);
+            parseGeneric(node->data.loopNode->endStatement);
+            res = evalBinOp(node->data.loopNode->binOpNode);
         }
 
         free(res);
@@ -1343,6 +1345,8 @@ void parseFunctionCall_(Node* node){
             //printf("TODO: RAISE ERROR, INCORRECT CALL FUNCTION TYPE");
             //exit(1);
         }
+
+        DYN_ARR_FREE(l_vars);
     }
 
     program.stack.trace[program.stack.currentFuncIndex].name = node->data.functionCall->name;
@@ -1584,4 +1588,6 @@ void entryPointParser(Node* ast){
     g_gotos = prescanForGotos(ast, g_gotos);
 
     parse(ast);
+
+    free(program.funcReturn);
 }
