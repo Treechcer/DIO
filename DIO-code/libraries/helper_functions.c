@@ -69,7 +69,12 @@ int getNamespaceMap(char* namespace){
         }
     }
 
-    DYN_PUSH(namespace, g_namespaceNames)
+
+    char * copy = malloc(strlen(namespace) + 1); 
+    strcpy(copy, namespace);
+    
+    DYN_PUSH(copy, g_namespaceNames)
+
     //printf("=%i\n"), g_namespaceNames.count;
     return g_namespaceNames.count - 1;
 
@@ -159,7 +164,7 @@ int checkIfValidFileEnd(char* fileName){
 
     fName[size] = '\0';
 
-    char* rev = malloc(sizeof(char) * strlen(fName));
+    char* rev = malloc(sizeof(char) * (strlen(fName) + 1));
     int c = 0;
 
     for (int i = size-1; i >= 0; i--){

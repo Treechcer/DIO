@@ -638,7 +638,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                     }
                     else if (strcmp(action.items, "namespace") == 0) {
                         //is this all that needs to be done?
-                        namespace = arg.items;
+                        namespace = namespaceNameFromIndex(getNamespaceMap(arg.items));
                     }
                     else{
                         raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "Unknown middleware processor command.")
