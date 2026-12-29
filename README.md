@@ -21,7 +21,7 @@
 Dio is small open-source scripting programming language made in C that's supposed to run on most modern computer systems.
 
 > [!IMPORTANT]
-> This repository is still actively being worked on. Any contributions and feedback is welcomed.
+> This repository is still actively being worked on. Any contributions and feedback is welcomed. If you want to contribute please read [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Current OS compatibility
 
@@ -75,7 +75,7 @@ python3 ./scripts/compile.py
 
 This automatically runs the language with params from ./scripts/CompileRunParams.txt (which is usually examples/ex[num].dio).
 
-> Note: more info in ![Readme.md](./scripts/readme.md)
+> Note: more info in [Readme.md](./scripts/readme.md)
 
 ## Documentation
 
@@ -124,10 +124,12 @@ This is used to print out just info about the app (platform, version, source).
 ### Variable types
 
 - [x] int - basic number type, it's internally used as float.
-- [x] float - basic number type, can be used with +, -, *, /, <, >, <=, >=, ==.
+- [x] float - basic number type, can be used with +, -, *, /, <, >, <=, >=, ==, !=.
 - [x] string - basic text (can only be used as output and be concatenated with "+").
 - [x] bool - integer that's ONLY checked while creating if has bool values, after initialization it can have ANY int/float value.
 - [x] number arrays - part of int.
+
+"any" could be seen as a variable type, but that is only used in function inputs.
 
 ### Comments
 
@@ -188,12 +190,12 @@ STD->out(a)
 ### Functions
 
 ```py
->>Declare
-def name()::void
+>>Declare (public or private)
+public def name()::void
     >>code
 end
 
-def withParams(type : name, type2 : name2 ...)::void
+public def withParams(type : name, type2 : name2 ...)::void
     >>they can have any amount of inputs
 end
 
@@ -208,6 +210,8 @@ without the nameSpace->... More about namespaces in `middle-processor` part of t
 ```
 
 > Note: type can be any type that variable can be declared with (float, string...)
+
+Private functions may only be used in the same namespace while public may be used anywhere
 
 #### Function Return Types
 
@@ -393,14 +397,59 @@ goto ::gotoName::
 >>code
 
 goto (condition) ::gotoName::
-
 ```
 
 > NOTE: if you don't use condition, it will run always
 
+### Enums and Structs
+
+This language has support for both enums and structs.
+
+#### Enums
+
+```py
+typedef enum EnumTest{
+    ONE=1,
+    TWO,
+    THREE,
+}
+
+int a = test->EnumTest->THREE + 1
+
+STD->out(test->EnumTest->ONE) >> 1.0
+STD->out(EnumTest->TWO) >> 2.0
+STD->out(a) >> 4.0
+
+STD->out(test->EnumTest->1) >> ONE
+```
+
+Thanks to enums being done in the runtime you can translate values of enums to string representation. This also works with variables.
+
+#### Structs
+
+**They for now cannot be used as a input type for functions.**
+
+```py
+typedef struct StructTest{
+    int id = 1,
+    string name = "Name",
+}
+
+>>struct var creation
+@StructTest a;
+STD->out(a:id) >> prints 1.0 as it's the default value
+a:id = 17 - 2 >> changes ID different value (15)
+STD->out(a:id)
+a:name = "Dave" >> changes name to different value
+
+STD->out(a:id + 1) >>struct member is used in binary operator
+```
+
+All structs have to have default values in them, no default values will throw out errors.
+
 ### Standard Library
 
-Standard library uses the namespace of STD.
+Standard library uses the namespace of STD. To get STD to you project you have to include it with **#include \<STD\>**
 
 #### out(something : anyType)::void
 
@@ -497,10 +546,11 @@ Immediately stops the execution in parser.c with printing out "Exiting." and ret
 
 Middle processor is kind of middle ware used to add code or change how lexing works. This is imitating (in a way\*) pre-processor from C (or that's the idea behind itq*). All mid processor calls are prefixed with '#'.
 
-#### get
+#### include
 
 - Takes argument of file.
 - Adds the file into the program you're making, this is used to import to other file for multi-file support.
+- Any import of STD library has to be in between of "<>", so ti looks like: #include \<STD\>
 
 #### def and use
 
