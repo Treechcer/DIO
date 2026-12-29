@@ -493,11 +493,15 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                 }
                 DYN_PUSH('\0', name)
 
-                tok = createToken(name.items, IDENTIFIER, createPosition(tok.pos.start, charPos_ - 1, line, fileName, namespace));
+                char * copy = malloc(strlen(name.items) + 1); 
+                strcpy(copy, name.items);
+
+                tok = createToken(copy, IDENTIFIER, createPosition(tok.pos.start, charPos_ - 1, line, fileName, namespace));
                 DYN_PUSH(tok, toks);
 
                 tok = createToken("'", QUOTE, createPosition(charPos_, charPos_, line, fileName, namespace));
 
+                DYN_ARR_FREE(name);
                 //skipSapces = !skipSapces;
                 break;
             case '#':
@@ -545,10 +549,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
 
                         //todo: test if copy correct
 
-                        char* namespaceCopy = strdup(namespace);
                         toks = lex(fileNext.content, arg.items, toks, 0, namespace, captureUnknown);
-                        namespace = strdup(namespace);
-                        free(namespaceCopy);
                     }
                     else if (strcmp(action.items, "def") == 0){
                         c = moveByChar(&code, &line, &charPos_, 1);
@@ -665,9 +666,14 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                         }
 
                         DYN_PUSH('\0', token);
-                        tok = createToken(token.items, isFloat ? FLOAT : INT, createPosition(charPos_, charPos_, line, fileName, namespace));
+                        char * copy = malloc(strlen(token.items) + 1); 
+                        strcpy(copy, token.items);
+
+                        tok = createToken(copy, isFloat ? FLOAT : INT, createPosition(charPos_, charPos_, line, fileName, namespace));
 
                         c = moveByChar(&code, &line, &charPos_, -1);
+
+                        DYN_ARR_FREE(token);
                     }
                     else if (isAlpha(c)){
                         dynamicChar token = {0,0,0};
@@ -679,23 +685,27 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                         }
                         
                         DYN_PUSH('\0', token);
-                        if (getKeyWord(token.items)){
-                            tok = createToken(token.items, KEYWORD, createPosition(charPos_, charPos_, line, fileName, namespace));
+
+                        char * copy = malloc(strlen(token.items) + 1); 
+                        strcpy(copy, token.items);
+                        if (getKeyWord(copy)){
+                            tok = createToken(copy, KEYWORD, createPosition(charPos_, charPos_, line, fileName, namespace));
                         }
-                        else if (isBool(token.items)) {
-                            tok = createToken(strToBoolStr(token.items), INT, createPosition(charPos_, charPos_, line, fileName, namespace));
+                        else if (isBool(copy)) {
+                            tok = createToken(strToBoolStr(copy), INT, createPosition(charPos_, charPos_, line, fileName, namespace));
                         }
                         //Use maybe as identifier?
                         //else if (isMaybe(token.items)){
                         //    tok = createToken("maybe", MAYBE, createPosition(charPos_, charPos_, line, fileName));
                         //}
                         else {
-                            tok = createToken(token.items, IDENTIFIER, createPosition(charPos_, charPos_, line, fileName, namespace));
+                            tok = createToken(copy, IDENTIFIER, createPosition(charPos_, charPos_, line, fileName, namespace));
                         }
 
                         //if I had another token right after keyword it didn't really work, so I added this and it works lol
 
                         c = moveByChar(&code, &line, &charPos_, -1);
+                        DYN_ARR_FREE(token);
                     }
                     else if (c == '$'){
                         dynamicChar name = {0,0,0};

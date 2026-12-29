@@ -143,6 +143,7 @@ int main(int argc, char **argv){
         initLowLevelFuncs();
         dynamicToken toks = {0,0,0};
         entryPointParser(buildAst(lex(code, realName, toks, 1, "", 0)));
+        free(base_copy);
         free(mainFile.content);
     }
     else if (strcmp(arbitraryCodeExecute, "") != 0){

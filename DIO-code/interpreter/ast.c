@@ -335,7 +335,7 @@ variableTypes charToGeneralType(char* text){
 }
 
 Node* parseNewVariable(dynamicToken* toks){
-    Node* pNode = createNode();
+    //Node* pNode = createNode();
 
     char* tv = checkCurrenToken(toks).value;
     TokenType tokT = UNKNOWNVARTYPE;
@@ -556,13 +556,12 @@ Node* parseNewVariable(dynamicToken* toks){
         return retNode;
     }
 
-    free(pNode);
     return NULL;
 }
 
 Node* parseGoto(dynamicToken* toks){
-    Node* pNode = createNode();
     if (toks->items[g_index].identifier == KEYWORD && strcmp(toks->items[g_index].value, "goto") == 0){
+        Node* pNode = createNode();
         pNode->pos = copyPos(&toks->items[g_index].pos);
         pNode->type = GOTONODE;
         pNode->data.gotoNode = malloc(sizeof(gotoNode));
@@ -582,6 +581,7 @@ Node* parseGoto(dynamicToken* toks){
         return pNode;
     }
     else if (toks->items[g_index].identifier == GOTONAME) {
+        Node* pNode = createNode();
         pNode->pos = copyPos(&toks->items[g_index].pos);
         pNode->type = GOTOIDENTIFIER;
         pNode->data.gotoIdefier = malloc(sizeof(gotoIdefier));
@@ -642,7 +642,7 @@ Node* parseCondition(dynamicToken* toks){
         pNode->type = CONDITION;
         pNode->data.condition = malloc(sizeof(condition));
 
-        pNode->data.condition->codeBlock = malloc(sizeof(codeBlock));
+        //pNode->data.condition->codeBlock = malloc(sizeof(codeBlock));
         pNode->data.condition->alternative = NULL;
 
         if (else_) {
@@ -934,14 +934,14 @@ Node* parseLoop(dynamicToken* toks){
 Node* parseStringGeneral(dynamicToken* toks){
     if (checkCurrenToken(toks).identifier == QUOTE){
         Token start = shiftToken(toks);
-        char* val;
+        //char* val;
         int len = 0;
         int pos = g_index;
 
         while (toks->items[pos++].identifier != QUOTE){
             len += strlen(toks->items[pos].value);
         }
-        char* value = "";
+        char* value = NULL;
         if (len > 0){
             char* buffer = malloc(len);
             
