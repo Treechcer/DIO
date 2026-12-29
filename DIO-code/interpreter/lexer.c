@@ -642,6 +642,9 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                     else{
                         raiseErrorMacro(createPosition(charPos_, charPos_, line, fileName, namespace), "Unknown middleware processor command.")
                     }
+
+                    DYN_ARR_FREE(action);
+                    DYN_ARR_FREE(arg);
                 }
                 break;
             default:
