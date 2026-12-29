@@ -26,7 +26,7 @@ dynamicGoto g_gotos = {0,0,0};
 dynamicFunc g_funcs = {0,0,0};
 dynamicEnums g_enums = {0,0,0};
 dynamicStructs g_structs = {0,0,0};
-programState program = {0,0,0,0};
+programState program = {0,0,0,0,0,0,0};
 
 int g_skipelse = 0;
 
@@ -1106,28 +1106,49 @@ void parseFunction(Node* node){
 }
 
 void parseLoopNode(Node *node){
+    program.isBreak = 0;
+    program.isContinue = 0;
+
     if (node->data.loopNode->loopType == WHILE){
-        binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
-        while (res->value.floatVar){
-            free(res);
-            parse(node->data.loopNode->codeBlock);
-            res = evalBinOp(node->data.loopNode->binOpNode);
-        }
-        free(res);
-    }
-    else if (node->data.loopNode->loopType == FOR){
-        parseGeneric(node->data.loopNode->init);
-        //TODO: can this be int?
+        program.isInLoop = 1;
 
         binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
         while (res->value.floatVar){
+            program.isContinue = 0;
+            free(res);
+            parse(node->data.loopNode->codeBlock);
+            res = evalBinOp(node->data.loopNode->binOpNode);
+
+            if (program.isBreak){
+                break;
+            }
+        }
+        free(res);
+
+        program.isInLoop = 0;
+    }
+    else if (node->data.loopNode->loopType == FOR){
+        program.isInLoop = 1;
+
+        parseGeneric(node->data.loopNode->init);
+        
+        //TODO: can this be int?
+        binOpResult* res = evalBinOp(node->data.loopNode->binOpNode);
+        while (res->value.floatVar){
+            program.isContinue = 0;
             free(res);
             parse(node->data.loopNode->codeBlock);
             parseGeneric(node->data.loopNode->endStatement);
             res = evalBinOp(node->data.loopNode->binOpNode);
+            
+            if (program.isBreak){
+                break;
+            }
         }
-
+        
         free(res);
+
+        program.isInLoop = 0;
     }
 }
 
@@ -1480,6 +1501,14 @@ void parseEnumCreation(Node* node){
     DYN_PUSH(enumCreation, g_enums);
 }
 
+void parseContinue(){
+    program.isContinue = 1;
+}
+
+void parseBreak(){
+    program.isBreak = 1;
+}
+
 void parseExitNode(){
     printf("Exiting.\n");
     exit(0);
@@ -1539,6 +1568,12 @@ void parseGeneric(Node* node){
         case STRUCTCREATE:
             parseStructCreation(node);
             break;
+        case CONTINUE:
+            parseContinue();
+            break;
+        case BREAK:
+            parseBreak();
+            break;
         default:
             if (DEBUG_MODE){
                 printf("%i\n", node->type);
@@ -1558,6 +1593,11 @@ void parse(Node* ast){
     for (size_t i = 0; i < ast->data.programNode->nodes.count; i++){
         program.nodePos = i;
         Node* node = ast->data.programNode->nodes.items[i];
+
+        if (program.isInLoop && (program.isBreak || program.isContinue)){
+            return;
+        }
+
         //printf("nodeType: %li\n", node->type);
         if (node->type == GOTONODE){
             int temp = parseGotoNameNode(node, &g_gotos, ast);

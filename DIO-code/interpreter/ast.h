@@ -43,6 +43,8 @@ typedef enum {
     ENUMVALUE,
     STRUCTACCESS,
     STRUCTCREATE,
+    CONTINUE,
+    BREAK,
 } nodeType;
 
 typedef struct programNode {

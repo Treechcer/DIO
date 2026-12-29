@@ -1248,6 +1248,27 @@ Node* exitNodeParse(dynamicToken* toks){
     return NULL;
 }
 
+Node* loopChangeNodeParse(dynamicToken* toks){
+    Token tok = checkCurrenToken(toks);
+
+    if (tok.identifier == KEYWORD && strcmp(tok.value, "continue") == 0){
+        shiftToken(toks);
+        Node* retNode = createNode();
+        retNode->type = CONTINUE;
+
+        return retNode;
+    }
+    else if (tok.identifier == KEYWORD && strcmp(tok.value, "break") == 0){
+        shiftToken(toks);
+        Node* retNode = createNode();
+        retNode->type = BREAK;
+
+        return retNode;
+    }
+
+    return NULL;
+}
+
 Node* parseGenericNode(dynamicToken* toks){
     Node* node = parseFunctionCall(toks);
     
@@ -1286,6 +1307,9 @@ Node* parseGenericNode(dynamicToken* toks){
     }
     if (node == NULL){
         node = parseStruct(toks);
+    }
+    if (node == NULL){
+        node = loopChangeNodeParse(toks);
     }
     if (node == NULL){
         //this should probably stay last?

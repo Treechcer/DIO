@@ -1,0 +1,19 @@
+#include <STD>
+
+for (int i = 0; i < 10; i+++)
+    if (i == 6)
+        break
+    end
+
+    STD->out(i)
+end
+
+STD->out("---")
+
+for (int i = 0; i < 10; i+++)
+    if (i == 6)
+        continue
+    end
+
+    STD->out(i)
+end

@@ -119,8 +119,11 @@ typedef struct stackTrace {
 
 typedef struct programState{
     int isInFunc;
-    binOpResult* funcReturn; //parse is void, I don't know if I can change it's type to something?
     int nodePos;
+    int isContinue; //for loops
+    int isBreak; //for loops
+    int isInLoop;
+    binOpResult* funcReturn; //parse is void, I don't know if I can change it's type to something?
     stackTrace stack;
 } programState;
 
