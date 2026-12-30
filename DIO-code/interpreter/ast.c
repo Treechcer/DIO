@@ -25,7 +25,9 @@ Node* parseStrcutAcess(dynamicToken* toks);
 //Node* parseExpression(dynamicToken toks);
 
 Node* createNode(){
-    return malloc(sizeof(Node));
+    Node* node = malloc(sizeof(Node));
+    node->arbitraryData.isNegation = 0;
+    return node;
 }
 
 Token checkCurrenToken(dynamicToken* toks){
@@ -108,6 +110,7 @@ Node* parseFactor(dynamicToken* toks){
         node->data.variableNode->value = NULL;
         node->pos = copyPos(&tok.pos);
         node->data.variableNode->arrayAcessIndex = NULL;
+        node->data.variableNode->dataFlags.isFuncCall = 0;
         if (checkCurrenToken(toks).identifier == LSQUAREPAREN){
             //Null = no acess
             node->data.variableNode->arrayAcessIndex = parseArrayAcessNode(toks);
@@ -152,7 +155,14 @@ Node* parseTerm(dynamicToken* toks){
         pNode->data.binOpNode->left = left;
         pNode->data.binOpNode->op = tokOp.identifier;
         pNode->data.binOpNode->right = right;
-        pNode->pos = &(Position){.start = left->pos->start, .end = right->pos->end, .line = right->pos->line, .end = right->pos->end};
+        
+        Position* p = malloc(sizeof(Position));
+        p->start = left->pos->start;
+        p->end = right->pos->end;
+        p->line = right->pos->line;
+        p->end = right->pos->end;
+    
+        pNode->pos = p;
 
         left = pNode;
     }
@@ -203,6 +213,7 @@ Node* parseExpression(dynamicToken* toks){
         pNode->data.variableNode->arrayAcessIndex = NULL;
         pNode->pos = copyPos(value->pos);
         pNode->pos->start = nameTok.pos.start;
+        pNode->data.variableNode->dataFlags.isFuncCall = 0;
 
         return pNode;
     }
@@ -225,6 +236,7 @@ Node* parseExpression(dynamicToken* toks){
             retNode->data.variableNode->arrayAcessIndex = index;
             retNode->pos = copyPos(&nameTok.pos);
             retNode->pos->end = index->pos->end;
+            retNode->data.variableNode->dataFlags.isFuncCall = 0;
             return retNode;
         }
         
@@ -255,6 +267,7 @@ Node* parseExpression(dynamicToken* toks){
         pNode->data.variableNode->initialise = 1;
         pNode->pos = copyPos(value->pos);
         pNode->pos->start = nameTok.pos.start;
+        pNode->data.variableNode->dataFlags.isFuncCall = 0;
 
         return pNode;
     }
@@ -271,7 +284,14 @@ Node* parseExpression(dynamicToken* toks){
         pNode->data.binOpNode->left = left;
         pNode->data.binOpNode->op = tokOp.identifier;
         pNode->data.binOpNode->right = right;
-        pNode->pos = &(Position){.start = left->pos->start, .end = right->pos->end, .line = right->pos->line, .end = right->pos->end};
+        
+        Position* p = malloc(sizeof(Position));
+        p->start = left->pos->start;
+        p->end = right->pos->end;
+        p->line = right->pos->line;
+        p->end = right->pos->end;
+
+        pNode->pos = p;
         left = pNode;
     }
 
@@ -431,6 +451,7 @@ Node* parseNewVariable(dynamicToken* toks){
             retNode->data.variableNode->initialise = 1;
             retNode->data.variableNode->name = name;
             retNode->data.variableNode->arrayAcessIndex = NULL;
+            retNode->data.variableNode->dataFlags.isFuncCall = 0;
 
             return retNode;
         }
@@ -493,6 +514,7 @@ Node* parseNewVariable(dynamicToken* toks){
         retNode->data.variableNode->value = strNode; 
         retNode->data.variableNode->initialise = initialise;
         retNode->data.variableNode->arrayAcessIndex = NULL;
+        retNode->data.variableNode->dataFlags.isFuncCall = 0;
 
         return retNode;
     }
@@ -505,6 +527,7 @@ Node* parseNewVariable(dynamicToken* toks){
         retNode->type = VARIABLENODE;
         retNode->data.variableNode = malloc(sizeof(variableNode));
         retNode->data.variableNode->dataFlags.structType = checkCurrenToken(toks).value;
+        retNode->data.variableNode->dataFlags.isFuncCall = 0;
 
         shiftToken(toks); //struct name
 
@@ -537,6 +560,7 @@ Node* parseNewVariable(dynamicToken* toks){
         retNode->data.variableNode->value = value;
         retNode->data.variableNode->initialise = initialise;
         retNode->data.variableNode->arrayAcessIndex = NULL;
+        retNode->data.variableNode->dataFlags.isFuncCall = 0;
 
         //printf("%s\n", name);
         //printf("%i\n", tokT);
@@ -773,6 +797,7 @@ Node* parseFunctionCreate(dynamicToken* toks){
             dynNode->type = VARIABLENODE;
             dynNode->data.variableNode = malloc(sizeof(variableNode));
             dynNode->data.variableNode->name = name;
+            dynNode->data.variableNode->dataFlags.isFuncCall = 0;
 
             if (strcmp("int", type) == 0){
                 dynNode->data.variableNode->type = INTVAR;

@@ -560,8 +560,15 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                             c = moveByChar(&code, &line, &charPos_, 1);
                         }
                         DYN_PUSH('\0', text);
+                        
 
-                        Macro newMacro = (Macro){.name = arg.items, .text = text.items};
+                        char* copy = malloc(strlen(arg.items) + 1); 
+                        strcpy(copy, arg.items);
+
+                        char* copy2 = malloc(strlen(text.items) + 1); 
+                        strcpy(copy2, text.items);
+
+                        Macro newMacro = (Macro){.name = copy, .text = copy2};
 
                         for (int i = 0; i < g_macros.count; i++){
                             if (strcmp(g_macros.items[i].name, arg.items) == 0){
@@ -570,6 +577,7 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
                         }
 
                         DYN_PUSH(newMacro, g_macros);
+                        DYN_ARR_FREE(text);
                     }
                     else if (strcmp(action.items, "use") == 0){
                         int index = -1;
