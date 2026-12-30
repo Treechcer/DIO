@@ -963,12 +963,13 @@ Node* parseStringGeneral(dynamicToken* toks){
         int len = 0;
         int pos = g_index;
 
-        while (toks->items[pos++].identifier != QUOTE){
+        while (toks->items[pos].identifier != QUOTE){
             len += strlen(toks->items[pos].value);
+            pos++;
         }
         char* value = NULL;
         if (len > 0){
-            char* buffer = malloc(len);
+            char* buffer = malloc(len + 1);
             
             strcpy(buffer, checkCurrenToken(toks).value);
             shiftToken(toks);
