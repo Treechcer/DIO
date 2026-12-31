@@ -1104,7 +1104,7 @@ Node* parseEnumAccess(dynamicToken* toks){
         }
 
         retNode->type = ENUMACESS;
-        retNode->data.enumAccessNode = malloc(sizeof(enumAccessNode*));
+        retNode->data.enumAccessNode = malloc(sizeof(enumAccessNode));
         retNode->data.enumAccessNode->namespace = nameSpace;
         retNode->data.enumAccessNode->enumName = tok.value;
         shiftToken(toks);

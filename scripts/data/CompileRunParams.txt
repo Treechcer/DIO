@@ -1,1 +1,1 @@
--f examples/old/ex64.dio
+-f examples/old/ex63.dio
