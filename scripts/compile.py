@@ -8,6 +8,7 @@ import tests.dio_tests as tests
 import parsers.markdownParse as mp
 import parsers.parseExamples as pe
 import parsers.combineJsons as co
+#import shared.dirChanger as dc
 import copy
 
 exitCode = 0
@@ -20,6 +21,7 @@ exitCode = 0
 #kida worked on iOS (after updating iOS), should still be this here?
 
 if platform.system() == "iOS":
+    #cdir = dc.dirChanger()
     print("---------------------")
     print("iOS is supported and work but compile script\nis finecky, I'd recommend running it\nwithout any parametres and don't\nlook at errors while compiling\nit seems like a husstle to mainain it properly")
     print("---------------------")
@@ -364,7 +366,8 @@ try:
     #TODO: test
 
     if platform.system() == "iOS":
-        command = f"clang -std=c23 ./C/*.c -o .{slash}{filename} {macros}"
+        #if this works I will feel stupid
+        command = f"clang -std=c23 ./DIO-code/**/g*.c -o .{slash}{filename} {macros}"
     elif platform.system() == "OpenBSD":
         command = f"egcc -std=c23 -g {getFiles()} -o ..{slash}{filename} {macros}"
     else:
