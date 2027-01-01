@@ -10,6 +10,7 @@
 #include "../libraries/data/globals.h"
 #include "../STD-lib/STD.h"
 #include "parser.h"
+#include "../app/app_info.h"
 
 typedef struct {
     char* name;
@@ -774,7 +775,8 @@ dynamicToken lex(const char* code, char* fileName, dynamicToken toks, int isLast
         free(g_macros.items);
         g_macros.count = 0;
         g_macros.size = 0;
-    
+        endLexerTime();
+
         if (DEBUG_MODE == 1){
             writeToksOut(toks);
             printf("\n");

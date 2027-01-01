@@ -8,6 +8,7 @@
 #include"./token.h"
 #include"../libraries/errors.h"
 #include"./lexer.h"
+#include "../app/app_info.h"
 
 int g_index = 0;
 
@@ -1381,5 +1382,6 @@ Node* buildAst(dynamicToken toks){
     Node* nodes = parseProgram(&toks);
     DYN_ARR_FREE(toks);
     g_index = 0;
+    endAstTime();
     return nodes;
 }

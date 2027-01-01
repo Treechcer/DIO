@@ -9,6 +9,7 @@
 #include "../libraries/helper_functions.h"
 #include "../libraries/data/globals.h"
 #include "../libraries/errors.h"
+#include "../app/app_info.h"
 
 //predef
 
@@ -1628,6 +1629,9 @@ void entryPointParser(Node* ast){
     g_gotos = prescanForGotos(ast, g_gotos);
 
     parse(ast);
+    endParserTime();
 
     free(program.funcReturn);
+    //TODO: Where to put this? This breaks tests!
+    //printOutTimes();
 }
