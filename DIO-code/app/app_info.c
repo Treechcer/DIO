@@ -67,11 +67,13 @@ void printOutTimes(){
         sum += cal;
         c++;
     }
-    double avg = (double) sum / c;
+    double avg = sum / (double) c;
 
     if (avg > 0){
         printf("Average modul time: %.1fms\n", avg);
     }
+    
+    printf("Total modul time: %ims\n", sum);
 }
 
 appInfo getAppInfo(){
