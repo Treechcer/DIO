@@ -367,7 +367,7 @@ try:
 
     if platform.system() == "iOS":
         #if this works I will feel stupid
-        command = f"clang -std=c23 ./DIO-code/**/g*.c -o .{slash}{filename} {macros}"
+        command = f"clang -std=c23 ./DIO-code/**/*.c -o .{slash}{filename} {macros}"
     elif platform.system() == "OpenBSD":
         command = f"egcc -std=c23 -g {getFiles()} -o ..{slash}{filename} {macros}"
     else:
