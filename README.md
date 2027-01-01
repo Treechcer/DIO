@@ -31,7 +31,7 @@ Dio is small open-source scripting programming language made in C that's suppose
 |Linux|✅|Yes||
 |Android|✅|Yes|Termux needs to be used|
 |FreeBSD|🟨|Compiled, more testing needed||
-|iOS|🟨|Compiled, more testing needed|a-shell needs to be used (with clang), seems to have some issue with python test script but seems that it works|
+|iOS|✅|yes|AOK-workstation needs to be used, newest iOS and input for compile script `-cSTD=gnu23` otherwise it won't work|
 |Mac (Intel)|🟨|Yes||
 |Mac (Apple silicone)|🟨|Compiled, more testing needed||
 |WebApp|🟨|Untested|can technically run through WASM (more novelty than actual release) - full support not promised|
