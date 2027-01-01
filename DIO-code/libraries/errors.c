@@ -6,6 +6,8 @@
 #include "helper_functions.h"
 #include "errors.h"
 #include "../interpreter/parser.h"
+#include "../libraries/data/globals.h"
+#include "../app/app_info.h"
 
 #ifdef _WIN32
     #include <direct.h>
@@ -192,6 +194,10 @@ void raiseRunTimeError(char* file, Position pos, char* errorMessage, int errorCo
     }
 
     printf("%s()\n", st.trace[0].name);
-    
+    if (TIME_PRINT){
+        printf("\n");
+        printOutTimes();
+    }
+
     exit(errorCode);
 }

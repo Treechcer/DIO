@@ -78,6 +78,7 @@ int main(int argc, char **argv){
     int debugModeIndex = registerArg(BOOLEAN, "debug", 0, "false", ' '); //this switches to true, even though it's named default value??
     int appInfoIndex = registerArg(BOOLEAN, "appInfo", 0, "false", ' ');
     int versionIndex = registerArg(BOOLEAN, "version", 0, "false", ' ');
+    int timePrintIndex = registerArg(BOOLEAN, "time", 0, "false", ' ');
     int linterIndex = registerArg(BOOLEAN, "linter", 0, "false", ' ');
 
     //CHECK INPUTS!
@@ -87,6 +88,7 @@ int main(int argc, char **argv){
     int appInfoShow = strcmp(getvalueByIndex(appInfoIndex), "true") == 0;
     int version = strcmp(getvalueByIndex(versionIndex), "true") == 0;
     int linter = strcmp(getvalueByIndex(linterIndex), "true") == 0;
+    TIME_PRINT = strcmp(getvalueByIndex(timePrintIndex), "true") == 0;
 
     srand(time(NULL)); //for pseudo random Num
 

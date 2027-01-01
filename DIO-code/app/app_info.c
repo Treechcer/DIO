@@ -47,14 +47,30 @@ int calculateMS(timestamp ts){
 }
 
 void printOutTimes(){
+    int c = 0;
+    int sum = 0;
     if (app.lexer.wasSetEnd){
-        printf("Lexer took: %ims\n", calculateMS(app.lexer));
+        int cal = calculateMS(app.lexer);
+        printf("Lexer took: %ims\n", cal);
+        sum += cal;
+        c++;
     }
     if (app.ast.wasSetEnd){
-        printf("Ast took: %ims\n", calculateMS(app.ast));
+        int cal = calculateMS(app.ast);
+        printf("Ast took: %ims\n", cal);
+        sum += cal;
+        c++;
     }
     if (app.parser.wasSetEnd){
-        printf("Paser took: %ims\n", calculateMS(app.parser));
+        int cal = calculateMS(app.parser);
+        printf("Paser took: %ims\n", cal);
+        sum += cal;
+        c++;
+    }
+    double avg = (double) sum / c;
+
+    if (avg > 0){
+        printf("Average modul time: %.1fms\n", avg);
     }
 }
 

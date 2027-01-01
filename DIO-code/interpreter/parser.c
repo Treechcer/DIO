@@ -1632,6 +1632,8 @@ void entryPointParser(Node* ast){
     endParserTime();
 
     free(program.funcReturn);
-    //TODO: Where to put this? This breaks tests!
-    //printOutTimes();
+
+    if (TIME_PRINT){
+        printOutTimes();
+    }
 }
