@@ -1,0 +1,10 @@
+#include <STD>
+
+typedef struct functionStruct{
+    int id = 1, >> type, name, default value (has to have default value!)    
+    func idOut(this : this)::void = STD->out(this:id); end >> keyword 'this' should be mandatory for "methods"
+}
+
+@functionStruct a;
+
+a:idOut()

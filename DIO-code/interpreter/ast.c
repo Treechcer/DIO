@@ -22,6 +22,7 @@ Node* parseStringGeneral(dynamicToken* toks);
 Node* createNumArray(dynamicToken* toks, Position pos);
 Node* parseEnumAccess(dynamicToken* toks);
 Node* parseStrcutAcess(dynamicToken* toks);
+Node* parseFunctionCreate(dynamicToken* toks);
 
 //Node* parseExpression(dynamicToken toks);
 
@@ -542,6 +543,22 @@ Node* parseNewVariable(dynamicToken* toks){
 
         return retNode;
     }
+    else if (checkCurrenToken(toks).identifier == KEYWORD && strcmp(checkCurrenToken(toks).value, "func") == 0){
+        Token tok = checkCurrenToken(toks);
+        
+        Node* retNode = createNode();
+        retNode->pos = copyPos(&tok.pos);
+        retNode->type = VARIABLENODE;
+        retNode->data.variableNode = malloc(sizeof(variableNode));
+        retNode->data.variableNode->type = VAR_FUNCTION;
+        retNode->data.variableNode->value = parseFunctionCreate(toks);
+
+        if (retNode->data.variableNode->value == NULL){
+            raiseErrorMacro(tok.pos, "Value could not be parsed for function type var")
+        }
+
+        return retNode;
+    }
 
     if (createNodeBool){
         value = parseExpression(toks);
@@ -753,7 +770,10 @@ dynamicNode createFunctionParams(dynamicToken* toks){
 Node* parseFunctionCreate(dynamicToken* toks){
     Token tok = checkCurrenToken(toks);
 
-    if (tok.identifier == KEYWORD && strcmp(tok.value, "def") == 0){
+    int isNormalDef = tok.identifier == KEYWORD && strcmp(tok.value, "def") == 0;
+    int isVarDef = tok.identifier == KEYWORD && strcmp(tok.value, "func") == 0;
+
+    if (isNormalDef == 1 || isVarDef == 1){
         Node* pNode = createNode();
         pNode->type = FUNCTION;
         pNode->data.function = malloc(sizeof(function));
@@ -763,13 +783,16 @@ Node* parseFunctionCreate(dynamicToken* toks){
         Token tempT = checkCurrenToken(toks);
         pNode->pos = copyPos(&tempT.pos);
 
-        shiftToken(toks); //def
+        shiftToken(toks); //def / func
         int publicity = 1; // 1 public, 0 private
 
         Token pubTok = checkCurrenToken(toks);
         if (strcmp(pubTok.value, "public") == 0 || strcmp(pubTok.value, "private") == 0){
             publicity = (strcmp(pubTok.value, "public") == 0 || !(strcmp(pubTok.value, "private") == 0));
             shiftToken(toks);
+        }
+        if (isVarDef == 1){
+            publicity = 1;
         }
 
         pNode->data.function->publicity = publicity;
@@ -778,6 +801,7 @@ Node* parseFunctionCreate(dynamicToken* toks){
         shiftToken(toks); //name
         shiftToken(toks); //(
 
+        int c = 0;
         while (checkCurrenToken(toks).identifier != RPAREN){
             Token tokType = shiftToken(toks); // tokenType
             char* type = tokType.value; 
@@ -812,8 +836,12 @@ Node* parseFunctionCreate(dynamicToken* toks){
             else if (strcmp("any", type) == 0) {
                 dynNode->data.variableNode->type = UNKNOWNVARTYPE;
             }
+            else if (c == 0 && isVarDef == 1 && strcmp(type, "this") == 0){
+                dynNode->data.variableNode->type = VAR_SELF;
+            }
             else{
-                raiseErrorMacro(tokType.pos, "Incorrect name for variable");
+                //printf("%s", type);
+                raiseErrorMacro(tokType.pos, "Incorrect type for variable");
             }
 
             //printf("%s. %s\n", name, type);
@@ -821,6 +849,8 @@ Node* parseFunctionCreate(dynamicToken* toks){
             if (checkCurrenToken(toks).identifier != RPAREN){
                 shiftToken(toks);
             }
+            
+            c++;
         }
         shiftToken(toks);
 

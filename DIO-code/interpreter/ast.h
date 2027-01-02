@@ -15,6 +15,8 @@ typedef enum variableTypes {
     NULLVAR,
     STRUCTTYPE,
     BINOP,
+    VAR_FUNCTION,
+    VAR_SELF,
     UNKNOWNVARTYPE,
 } variableTypes;
 
